@@ -1,0 +1,464 @@
+/* Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
+
+.font-retro {
+    font-family: 'VT323', monospace;
+}
+
+.font-nav {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-heading {
+    font-family: "ABC Arizona Flare", 'Playfair Display', serif;
+}
+
+@font-face {
+    font-family: 'ABC Arizona Flare';
+    src: url('path-to-your-font.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.font-retro {
+    font-family: 'VT323', monospace;
+}
+
+.font-nav {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-heading {
+    font-family: "ABC Arizona Flare", sans-serif;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #888;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.active-link {
+    border-bottom: 2px solid #8B0000;
+    padding-bottom: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #bb0505;
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #600000;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #a40011;
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #600000;
+}
+
+@keyframes moveBlob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-blob {
+    animation: moveBlob 10s infinite;
+}
+
+.text-slider-wrapper {
+    height: 1.2em;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: bottom;
+    position: relative;
+    margin-bottom: -6px;
+}
+
+.text-slider-list {
+    display: block;
+    animation: slideUpVideoStyle 10s infinite cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.text-slide-item {
+    display: block;
+    height: 1.2em;
+    font-style: italic;
+}
+
+@keyframes slideUpVideoStyle {
+
+    0%,
+    18% {
+        transform: translateY(0%);
+    }
+
+    23%,
+    43% {
+        transform: translateY(-20%);
+    }
+
+    48%,
+    68% {
+        transform: translateY(-40%);
+    }
+
+    73%,
+    93% {
+        transform: translateY(-60%);
+    }
+
+    98%,
+    100% {
+        transform: translateY(-80%);
+    }
+}
+
+@keyframes infinite-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-infinite-scroll {
+    animation: infinite-scroll 30s linear infinite;
+    width: max-content;
+}
+
+.group:hover .animate-infinite-scroll {
+    animation-play-state: paused;
+}
+
+#sticky-header {
+    transition: transform 0.3s ease-in-out;
+}
+
+.fade-transition {
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.opacity-0-custom {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.opacity-100-custom {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.logo-item {
+    transition: all 0.4s ease-in-out;
+    filter: grayscale(100%);
+    opacity: 0.4;
+}
+
+.logo-item.active {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(74, 71, 71, 0.3);
+}
+
+.image-hover-container .secondary-image {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.image-hover-container:hover .secondary-image {
+    opacity: 1;
+}
+
+.card-hover-button {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.group:hover .card-hover-button {
+    opacity: 1;
+}
+
+.text-brand-pink {
+    color: #782739;
+}
+
+.border-brand-pink {
+    border-color: #782739;
+}
+
+.bg-brand-light-pink {
+    background-color: #fff4f2;
+}
+
+.aspect-portrait {
+    aspect-ratio: 3 / 4;
+}
+
+.text-brand-red {
+    color: #782739;
+}
+
+.bg-brand-beige {
+    background-color: #F8F1EC;
+}
+
+.card-flipper.flipped {
+    transform: rotateY(180deg);
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bg-brand-red {
+    background-color: #C21B26;
+}
+
+.bg-brand-dark {
+    background-color: #42080C;
+}
+
+/* DESKTOP CONNECTOR LINES 
+       (Wrapped in media query to only show on large screens) 
+    */
+@media (min-width: 1024px) {
+    .connector-line {
+        position: relative;
+    }
+
+    /* The Line */
+    .connector-line::before {
+        content: '';
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        width: 60px;
+        height: 1px;
+        background-color: #8B1E24;
+        opacity: 0.5;
+        margin-right: 12px;
+    }
+
+    /* The Dot */
+    .connector-line::after {
+        content: '';
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 5px;
+        height: 5px;
+        background-color: #8B1E24;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+}
+
+.bg-grid-pattern {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+/* Transition classes for smooth color swapping */
+.theme-transition {
+    transition: all 0.5s ease-in-out;
+}
+
+/* Animation for card content update */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.4s ease-out forwards;
+}
+
+:root {
+    --bg-base: #efced0;
+    --dot-fill: rgba(255, 255, 255, 0.15);
+}
+
+.bg-dotted-pattern {
+    background-color: var(--bg-base);
+    background-image: radial-gradient(var(--dot-fill) 1px, transparent 1px);
+    background-size: 10px 10px;
+    transition: background-color 0.5s ease;
+}
+
+/* Soft vignette overlay */
+.bg-vignette {
+    background: radial-gradient(circle at center, transparent 0%, rgba(129, 128, 128, 0.4) 100%);
+}
+
+/* Custom Transitions */
+.theme-transition {
+    transition: all 0.5s ease-in-out;
+}
+
+/* Fade Animation */
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.expand-content {
+    transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.expand-content.open {
+    max-height: 1200px;
+    opacity: 1;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-marquee {
+    display: flex;
+    width: fit-content;
+    animation: marquee 40s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee {
+    animation-play-state: paused;
+}
+
+.play-btn {
+    transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Custom scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hexagon {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.faq-answer {
+    transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.faq-answer.open {
+    max-height: 200px;
+    opacity: 1;
+}
+
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-btn.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+.hexagon-dot {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    background-color: currentColor;
+}

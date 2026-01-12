@@ -1,0 +1,3869 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>im8health</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="min-h-screen">
+    <div
+      class="w-full bg-[#a40011] text-white h-14 sm:h-10 flex items-center justify-center relative px-4 z-50"
+    >
+      <div class="font-retro text-lg uppercase text-center w-full py-2">
+        2026 Starts Now: Up to 30% Off The Beckham Stack- Feel Like Yourself
+        Again
+      </div>
+
+      <div
+        class="absolute right-4 top-0 h-full flex items-center z-50 hidden sm:block"
+        id="currencyContainer"
+      >
+        <button
+          id="currencyBtn"
+          class="flex items-center space-x-1 hover:opacity-80 focus:outline-none h-full px-2 sm:px-12"
+        >
+          <span class="font-retro text-xl pt-1" id="selectedCurrency">PLN</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2.5"
+            stroke="currentColor"
+            class="w-3 h-3 transform transition-transform duration-200"
+            id="arrowIcon"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+            />
+          </svg>
+        </button>
+
+        <div
+          id="currencyDropdown"
+          class="hidden absolute right-0 top-12 w-64 bg-white text-black shadow-xl border-2 border-[#8B0000] rounded-sm overflow-hidden"
+        >
+          <div class="p-2 border-b border-gray-200 bg-gray-50">
+            <div class="relative">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search country..."
+                class="w-full font-retro text-xl pl-8 pr-2 py-1 border border-gray-300 focus:border-[#8B0000] outline-none uppercase placeholder-gray-400"
+              />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 absolute left-2 top-2 text-gray-400"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <ul
+            id="countryList"
+            class="max-h-60 overflow-y-auto custom-scrollbar font-retro text-xl"
+          >
+            <li
+              class="px-4 py-2 hover:bg-gray-100 cursor-pointer flex justify-between items-center group"
+              onclick="selectCurrency('PLN')"
+            >
+              <span>Poland (PLN)</span>
+            </li>
+            <li
+              class="px-4 py-2 hover:bg-gray-100 cursor-pointer flex justify-between items-center group"
+              onclick="selectCurrency('USD')"
+            >
+              <span>United States (USD)</span>
+            </li>
+            <li
+              class="px-4 py-2 hover:bg-gray-100 cursor-pointer flex justify-between items-center group"
+              onclick="selectCurrency('EUR')"
+            >
+              <span>Europe (EUR)</span>
+            </li>
+            <li
+              class="px-4 py-2 hover:bg-gray-100 cursor-pointer flex justify-between items-center group"
+              onclick="selectCurrency('GBP')"
+            >
+              <span>United Kingdom (GBP)</span>
+            </li>
+            <li
+              class="px-4 py-2 hover:bg-gray-100 cursor-pointer flex justify-between items-center group"
+              onclick="selectCurrency('CAD')"
+            >
+              <span>Canada (CAD)</span>
+            </li>
+            <li
+              class="px-4 py-2 hover:bg-gray-100 cursor-pointer flex justify-between items-center group"
+              onclick="selectCurrency('PKR')"
+            >
+              <span>Pakistan (PKR)</span>
+            </li>
+            <li
+              class="px-4 py-2 hover:bg-gray-100 cursor-pointer flex justify-between items-center group"
+              onclick="selectCurrency('AUD')"
+            >
+              <span>Australia (AUD)</span>
+            </li>
+          </ul>
+
+          <div
+            id="noResults"
+            class="hidden px-4 py-3 text-center text-gray-500 font-retro text-lg"
+          >
+            No results found
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="w-full bg-white border-b border-gray-100 relative z-40">
+      <div
+        class="max-w-[1450px] mx-auto px-4 lg:px-8 h-20 flex items-center justify-between font-nav text-brand-dark"
+      >
+        <button
+          id="mobileMenuBtn"
+          class="lg:hidden text-brand-dark focus:outline-none"
+        >
+          <svg
+            id="iconOpen"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-8 h-8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+            />
+          </svg>
+          <svg
+            id="iconClose"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="hidden w-8 h-8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+
+        <nav
+          class="hidden lg:flex items-center space-x-8 text-[15px] font-medium tracking-wide h-full"
+        >
+          <div class="relative group h-full flex items-center">
+            <a
+              href="#"
+              class="flex items-center border-b-2 border-brand-dark pb-1 z-10 relative"
+            >
+              Shop
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                class="w-4 h-4 ml-1 transform group-hover:rotate-180 transition-transform duration-300"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                />
+              </svg>
+            </a>
+
+            <div
+              class="absolute top-[100%] -left-14 w-[400px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50"
+            >
+              <div
+                class="bg-white p-4 space-y-3 max-h-[calc(100vh-100px)] overflow-y-auto custom-scrollbar border border-gray-100 shadow-xl rounded-b-lg"
+              >
+                <div class="">
+                  <img
+                    src="/images/image.png"
+                    class="h-14 w-full object-cover rounded-md cursor-pointer hover:opacity-90 transition"
+                    alt=""
+                  />
+                </div>
+
+                <div class="">
+                  <img
+                    src="/images/image2.webp"
+                    class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition hover:border-2 hover:border-red-500"
+                    alt=""
+                  />
+                </div>
+
+                <div class="">
+                  <img
+                    src="/images/image3.webp"
+                    class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition hover:border-2 hover:border-red-500"
+                    alt=""
+                  />
+                </div>
+
+                <div class="">
+                  <img
+                    src="/images/image4.webp"
+                    class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition hover:border-2 hover:border-red-500"
+                    alt=""
+                  />
+                </div>
+
+                <div class="">
+                  <img
+                    src="/images/image5.webp"
+                    class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition hover:border-2 hover:border-red-500"
+                    alt=""
+                  />
+                </div>
+
+                <div class="">
+                  <img
+                    src="/images/image6.webp"
+                    class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition hover:border-2 hover:border-red-500"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <a
+            href="#"
+            class="border-b-2 border-transparent hover:border-brand-dark transition-colors duration-300 pb-1"
+            >Science</a
+          >
+          <a
+            href="#"
+            class="border-b-2 border-transparent hover:border-brand-dark transition-colors duration-300 pb-1"
+            >The Beckham Stack</a
+          >
+          <a
+            href="#"
+            class="border-b-2 border-transparent hover:border-brand-dark transition-colors duration-300 pb-1"
+            >Welcome from David</a
+          >
+        </nav>
+
+        <div class="absolute left-1/2 transform -translate-x-1/2">
+          <a
+            href="#"
+            class="font-heading text-4xl font-bold tracking-[0.2em] text-red-800 hover:opacity-80 transition"
+          >
+            I<span class="text-xl align-middle mx-1">•</span>M<span
+              class="text-xl align-middle mx-1"
+              >•</span
+            >8
+          </a>
+        </div>
+
+        <nav
+          class="hidden lg:flex items-center space-x-8 text-[15px] font-medium tracking-wide"
+        >
+          <a
+            href="#"
+            class="border-b-2 border-transparent hover:border-brand-dark transition-colors duration-300 pb-1"
+            >Reviews</a
+          >
+          <a
+            href="#"
+            class="border-b-2 border-transparent hover:border-brand-dark transition-colors duration-300 pb-1"
+            >Ingredients</a
+          >
+          <div class="relative group h-full flex items-center">
+            <a
+              href="#"
+              class="flex items-center border-b-2 border-transparent hover:border-brand-dark transition-colors duration-300 pb-1 z-10"
+            >
+              Discover
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                class="w-4 h-4 ml-1 transform transition-transform duration-300 group-hover:rotate-180"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                />
+              </svg>
+            </a>
+
+            <div
+              class="absolute top-[100%] right-0 lg:left-0 w-48 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50"
+            >
+              <div
+                class="bg-white rounded-md py-2 flex flex-col font-nav border border-gray-100 shadow-xl"
+              >
+                <a
+                  href="#"
+                  class="px-4 py-2 hover:bg-gray-50 hover:text-brand-red transition-colors text-sm text-[#a40011]"
+                >
+                  About Us
+                </a>
+
+                <a
+                  href="#"
+                  class="px-4 py-2 hover:bg-gray-50 hover:text-brand-red transition-colors text-sm text-[#a40011]"
+                >
+                  Our Impact
+                </a>
+
+                <a
+                  href="#"
+                  class="px-4 py-2 hover:bg-gray-50 hover:text-brand-red transition-colors text-sm text-[#a40011]"
+                >
+                  Quality and Standards
+                </a>
+
+                <a
+                  href="#"
+                  class="px-4 py-2 hover:bg-gray-50 hover:text-brand-red transition-colors text-sm text-[#a40011]"
+                >
+                  The Healthspan Blog
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center space-x-6 ml-2">
+            <a href="#" class="hover:opacity-70 transition"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.8"
+                stroke="currentColor"
+                class="w-7 h-7"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              class="relative group cursor-pointer hover:opacity-70 transition"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="w-8 h-8 text-brand-dark"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 2.25L3.5 7v9l8.5 4.75 8.5-4.75V7L12 2.25z"
+                />
+              </svg>
+              <span
+                class="absolute inset-0 flex items-center justify-center text-[11px] font-bold pt-[1px]"
+                >0</span
+              >
+            </a>
+          </div>
+        </nav>
+
+        <a
+          href="#"
+          class="lg:hidden relative group cursor-pointer text-brand-dark"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            class="w-8 h-8"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 2.25L3.5 7v9l8.5 4.75 8.5-4.75V7L12 2.25z"
+            />
+          </svg>
+          <span
+            class="absolute inset-0 flex items-center justify-center text-[11px] font-bold pt-[1px]"
+            >0</span
+          >
+        </a>
+      </div>
+    </header>
+
+    <header
+      id="sticky-header"
+      class="fixed top-0 left-0 w-full bg-[#50000B] z-50 transform -translate-y-full shadow-md transition-transform duration-300"
+    >
+      <div class="container mx-auto px-4 py-2 sm:py-4">
+        <div class="flex flex-row items-center justify-between gap-3">
+          <div class="hidden md:block flex-shrink-0">
+            <a
+              href="#"
+              class="font-heading text-3xl lg:text-4xl font-bold tracking-[0.2em] text-white hover:opacity-80 transition"
+            >
+              I<span class="text-xl align-middle mx-1">•</span>M<span
+                class="text-xl align-middle mx-1"
+                >•</span
+              >8
+            </a>
+          </div>
+
+          <div
+            class="text-white text-[11px] leading-tight sm:text-sm md:text-base font-medium flex-1 text-left md:text-center"
+          >
+            <span class="font-bold">2026 Starts Now:</span> Up to 30% Off The
+            Beckham Stack
+            <span class="block sm:inline">- Feel Like Yourself Again</span>
+          </div>
+
+          <div class="flex-shrink-0">
+            <a
+              href="#"
+              class="inline-block bg-[#A50011] hover:bg-[#8B000E] text-white font-bold text-[10px] sm:text-sm py-2 px-4 sm:px-8 rounded-full transition-colors duration-300 uppercase tracking-wider whitespace-nowrap"
+            >
+              GET STARTED
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="mobileMenu"
+      class="hidden lg:hidden bg-white fixed top-[120px] left-0 w-full h-[calc(100vh-120px)] z-50 overflow-y-auto pb-20 border-t border-gray-100 shadow-inner custom-scrollbar"
+    >
+      <div class="p-4 space-y-6">
+        <div>
+          <div class="space-y-4">
+            <div class="">
+              <img
+                src="/images/image.png"
+                class="h-14 w-full object-cover rounded-md cursor-pointer hover:opacity-90 transition border border-gray-100"
+                alt=""
+              />
+            </div>
+
+            <div class="">
+              <img
+                src="/images/image2.webp"
+                class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition border-2 border-transparent hover:border-red-500"
+                alt=""
+              />
+            </div>
+
+            <div class="">
+              <img
+                src="/images/image3.webp"
+                class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition border-2 border-transparent hover:border-red-500"
+                alt=""
+              />
+            </div>
+
+            <div class="">
+              <img
+                src="/images/image4.webp"
+                class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition border-2 border-transparent hover:border-red-500"
+                alt=""
+              />
+            </div>
+
+            <div class="">
+              <img
+                src="/images/image5.webp"
+                class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition border-2 border-transparent hover:border-red-500"
+                alt=""
+              />
+            </div>
+
+            <div class="">
+              <img
+                src="/images/image6.webp"
+                class="h-36 w-full object-cover rounded-xl cursor-pointer hover:opacity-90 transition border-2 border-transparent hover:border-red-500"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+
+        <nav class="flex flex-col font-nav text-brand-dark mt-8">
+          <a
+            href="#"
+            class="text-lg font-bold py-4 border-b border-red-200 hover:text-brand-red transition-colors flex justify-between items-center group"
+          >
+            Welcome from David
+          </a>
+
+          <a
+            href="#"
+            class="text-lg font-bold py-4 border-b border-red-200 hover:text-brand-red transition-colors flex justify-between items-center group"
+          >
+            About Us
+          </a>
+
+          <a
+            href="#"
+            class="text-lg font-bold py-4 border-b border-red-200 hover:text-brand-red transition-colors flex justify-between items-center group"
+          >
+            Science
+          </a>
+
+          <a
+            href="#"
+            class="text-lg font-bold py-4 border-b border-red-200 hover:text-brand-red transition-colors flex justify-between items-center group"
+          >
+            Ingredients
+          </a>
+
+          <a
+            href="#"
+            class="text-lg font-bold py-4 border-b border-red-200 hover:text-brand-red transition-colors flex justify-between items-center group"
+          >
+            Quality and Standards
+          </a>
+
+          <a
+            href="#"
+            class="text-lg font-bold py-4 border-b border-red-200 hover:text-brand-red transition-colors flex justify-between items-center group"
+          >
+            IM8 Inner Circle
+          </a>
+
+          <a
+            href="#"
+            class="text-lg font-bold py-4 border-b border-red-200 hover:text-brand-red transition-colors flex justify-between items-center group"
+          >
+            FAQs
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="overflow-hidden pb-10 lg:py-0 mb-40">
+      <div class="container mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+          <div class="overflow-hidden">
+            <img
+              src="/images/header.webp"
+              alt="David Beckham with IM8"
+              class="w-full h-[400px] lg:h-[600px] object-cover rounded-2xl lg:rounded-md shadow-lg lg:shadow-none"
+            />
+          </div>
+
+          <div
+            class="space-y-6 lg:space-y-8 pl-6 lg:pl-20 relative pr-4 lg:pr-0 pt-10"
+          >
+            <div
+              class="absolute top-0 right-10 w-96 h-96 bg-red-600 rounded-full mix-blend-multiply filter blur-[80px] opacity-20 animate-blob -z-10"
+            ></div>
+            <div
+              class="absolute bottom-0 right-10 w-64 h-64 bg-red-600 rounded-full mix-blend-multiply filter blur-[80px] opacity-20 animate-blob animation-delay-2000 -z-10"
+            ></div>
+
+            <div class="relative z-10 text-center sm:text-left">
+              <h1
+                class="text-3xl lg:text-4xl font-bold text-[#50000B] leading-tight"
+              >
+                The Ultimate All-in-one<br />Daily Supplement for
+              </h1>
+
+              <h2
+                class="text-3xl lg:text-4xl font-semibold text-[#50000B] mt-2 flex items-baseline flex-wrap"
+              >
+                <span class="text-slider-wrapper">
+                  <span class="text-slider-list pl-8 sm:pl-0">
+                    <span class="text-slide-item">More Energy</span>
+                    <span class="text-slide-item">A Healthier Gut</span>
+                    <span class="text-slide-item">Better Sleep</span>
+                    <span class="text-slide-item">Sharper Performance</span>
+                    <span class="text-slide-item">More Energy</span>
+                  </span>
+                </span>
+              </h2>
+            </div>
+
+            <div
+              class="text-[#50000B] text-base lg:text-lg space-y-4 w-full max-w-xl relative z-10 leading-relaxed text-center sm:text-left"
+            >
+              <p>
+                The all-in-one daily supplement, co-founded by
+                <span class="font-semibold text-[#50000B]">David Beckham</span>
+                and trusted by World No. 1 tennis player
+                <span class="font-semibold text-[#50000B]">Aryna Sabalenka</span
+                >, is developed by experts from
+                <span class="font-semibold text-[#50000B]">Mayo Clinic</span>
+                and <span class="font-semibold text-[#50000B]">NASA</span>.
+              </p>
+              <p>
+                Transform your daily routine with IM8's Daily Ultimate
+                Essentials – the premium nutritional supplement that delivers 92
+                nutrient-rich ingredients in one delicious drink. Clinically
+                proven to boost energy, improve digestion, and support overall
+                wellness.
+              </p>
+            </div>
+
+            <div class="relative z-10 text-center sm:text-left">
+              <a
+                href="#"
+                class="inline-block text-sm bg-[#A50011] hover:bg-[#8B000E] text-white font-semibold py-3 px-8 rounded-full transition-colors duration-300 text-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+              >
+                SHOP DAILY ULTIMATE ESSENTIALS
+              </a>
+            </div>
+
+            <div class="space-y-3 relative z-10 pl-16 sm:pl-0">
+              <div class="flex items-center group">
+                <svg
+                  class="w-5 h-5 text-[#A50011] mr-3 group-hover:scale-110 transition-transform"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                <span class="text-gray-700 font-medium"
+                  >30-Day Money Back Guarantee</span
+                >
+              </div>
+              <div class="flex items-center group">
+                <svg
+                  class="w-5 h-5 text-[#A50011] mr-3 group-hover:scale-110 transition-transform"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                <span class="text-gray-700 font-medium"
+                  >NSF Certified for Sport</span
+                >
+              </div>
+              <div class="flex items-center group">
+                <svg
+                  class="w-5 h-5 text-[#A50011] mr-3 group-hover:scale-110 transition-transform"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                <span class="text-gray-700 font-medium"
+                  >Third-Party Tested</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="fixed bottom-4 right-4 z-50">
+      <button
+        class="bg-[#A50011] hover:bg-[#8B000E] text-white p-3 rounded-full shadow-lg transition-colors duration-300 hover:scale-110 transform"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <section class="pb-16 lg:pb-20 overflow-hidden">
+      <div
+        class="hidden sm:block container mx-auto px-2 lg:px-8 text-center mb-12"
+      >
+        <h2
+          class="text-lg sm:text-3xl font-semibold text-[#50000B] leading-tight"
+        >
+          OVER 580,000 CUSTOMER PURCHASES - FUELING<br />
+          MORE THAN 17 MILLION SERVINGS WORLDWIDE
+        </h2>
+      </div>
+
+      <div
+        class="block sm:hidden container mx-auto px-4 lg:px-8 text-center mb-12"
+      >
+        <h2
+          class="text-2xl sm:text-3xl font-semibold text-[#50000B] leading-tight"
+        >
+          OVER 580,000 CUSTOMER PURCHASES FUELING MORE THAN 17 MILLION SERVINGS
+          WORLDWIDE
+        </h2>
+      </div>
+
+      <div class="relative w-full group">
+        <div
+          class="absolute left-0 top-0 h-full w-16 lg:w-32 z-10 pointer-events-none"
+        ></div>
+        <div
+          class="absolute right-0 top-0 h-full w-16 lg:w-32 z-10 pointer-events-none"
+        ></div>
+
+        <div class="flex animate-infinite-scroll space-x-3">
+          <div
+            class="w-72 h-82 flex-shrink-0 rounded-lg overflow-hidden relative group/item"
+          >
+            <img
+              src="/images/Slider-1.webp"
+              alt="Customer with IM8"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-0 group-hover/item:bg-opacity-10 transition-all duration-300"
+            ></div>
+          </div>
+
+          <div
+            class="w-72 h-96 flex-shrink-0 rounded-lg overflow-hidden relative group/item"
+          >
+            <img
+              src="/images/slider-2.webp"
+              alt="Customer with IM8"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-0 group-hover/item:bg-opacity-10 transition-all duration-300"
+            ></div>
+          </div>
+
+          <div
+            class="w-72 h-96 flex-shrink-0 rounded-lg overflow-hidden relative group/item"
+          >
+            <img
+              src="/images/slider-3.webp"
+              alt="Customer with IM8"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-0 group-hover/item:bg-opacity-10 transition-all duration-300"
+            ></div>
+          </div>
+
+          <div
+            class="w-72 h-96 flex-shrink-0 rounded-lg overflow-hidden relative group/item"
+          >
+            <img
+              src="/images/slider-4.webp"
+              alt="Customer with IM8"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-0 group-hover/item:bg-opacity-10 transition-all duration-300"
+            ></div>
+          </div>
+
+          <div
+            class="w-72 h-96 flex-shrink-0 rounded-lg overflow-hidden relative group/item"
+          >
+            <img
+              src="/images/slider-5.webp"
+              alt="Customer with IM8"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-0 group-hover/item:bg-opacity-10 transition-all duration-300"
+            ></div>
+          </div>
+
+          <div
+            class="w-72 h-96 flex-shrink-0 rounded-lg overflow-hidden relative group/item"
+          >
+            <img
+              src="/images/slider-6.webp"
+              alt="Customer with IM8"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-0 group-hover/item:bg-opacity-10 transition-all duration-300"
+            ></div>
+          </div>
+
+          <div
+            class="w-72 h-96 flex-shrink-0 rounded-lg overflow-hidden relative group/item"
+          >
+            <img
+              src="/images/slider-7.webp"
+              alt="Customer with IM8"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-0 group-hover/item:bg-opacity-10 transition-all duration-300"
+            ></div>
+          </div>
+
+          <div
+            class="w-72 h-96 flex-shrink-0 rounded-lg overflow-hidden relative group/item"
+          >
+            <img
+              src="/images/slider-8.webp"
+              alt="Customer with IM8"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-0 group-hover/item:bg-opacity-10 transition-all duration-300"
+            ></div>
+          </div>
+
+          <div
+            class="w-72 h-96 flex-shrink-0 rounded-lg overflow-hidden relative group/item"
+          >
+            <img
+              src="/images/slider-9.webp"
+              alt="Customer with IM8"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-0 group-hover/item:bg-opacity-10 transition-all duration-300"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20 pt-10">
+      <div class="container mx-auto px-4 text-center">
+        <div
+          class="max-w-4xl mx-auto mb-10 md:mb-16 min-h-[200px] md:h-48 flex flex-col justify-center items-center relative"
+        >
+          <div id="text-wrapper" class="fade-transition opacity-100-custom">
+            <blockquote
+              id="quote-text"
+              class="text-xl md:text-3xl lg:text-4xl font-semibold text-[#50000B] leading-tight quote-font px-2"
+            >
+              "It's a simple supplement that has the best 92 ingredients in it.
+              It's just easy and it's so good."
+            </blockquote>
+            <p
+              id="quote-author"
+              class="text-[#50000B] text-base md:text-lg font-semibold mt-6 tracking-wide uppercase"
+            >
+              - David Beckham
+            </p>
+          </div>
+        </div>
+
+        <p
+          class="text-xs text-gray-400 uppercase tracking-[0.2em] mb-8 md:mb-10 font-bold"
+        >
+          AS FEATURED IN
+        </p>
+
+        <div
+          class="grid grid-cols-2 gap-y-10 gap-x-8 justify-items-center items-center md:flex md:flex-wrap md:justify-center md:gap-12 lg:gap-16"
+        >
+          <img
+            src="/images/company-1.avif"
+            data-index="0"
+            alt="Forbes"
+            class="logo-item h-4 md:h-5 lg:h-6 w-auto object-contain cursor-pointer"
+          />
+
+          <img
+            src="/images/company-2.avif"
+            data-index="1"
+            alt="Men's Health"
+            class="logo-item h-4 md:h-5 lg:h-6 w-auto object-contain cursor-pointer"
+          />
+
+          <img
+            src="/images/company-3.avif"
+            data-index="2"
+            alt="TODAY"
+            class="logo-item h-4 md:h-5 lg:h-6 w-auto object-contain cursor-pointer"
+          />
+
+          <img
+            src="/images/company-4.svg"
+            data-index="3"
+            alt="Fortune"
+            class="logo-item h-4 md:h-5 lg:h-6 w-auto object-contain cursor-pointer"
+          />
+
+          <img
+            src="/images/company-5.svg"
+            data-index="4"
+            alt="Fast Company"
+            class="logo-item h-4 md:h-5 lg:h-6 w-auto object-contain cursor-pointer"
+          />
+
+          <img
+            src="/images/company-6.avif"
+            data-index="5"
+            alt="Athletech News"
+            class="logo-item h-4 md:h-5 lg:h-6 w-auto object-contain cursor-pointer"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="relative w-full lg:min-h-[600px] flex items-center justify-center overflow-hidden pt-20 pb-10"
+    >
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        class="absolute top-0 left-0 w-full h-full object-cover z-0"
+      >
+        <source src="/vidio/bg-1.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div
+        class="absolute top-0 left-0 w-full h-full bg-[#A40011] opacity-90 z-10 mix-blend-multiply"
+      ></div>
+      <div
+        class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#A40011]/80 via-transparent to-[#50000B]/80 z-10"
+      ></div>
+
+      <div class="relative z-20 container mx-auto px-4 text-center text-white">
+        <div class="max-w-4xl mx-auto mb-12 lg:mb-16">
+          <h2
+            class="font-serif text-3xl font-medium tracking-wide mb-6 uppercase"
+          >
+            Clinically Proven. Third-Party Tested.
+          </h2>
+          <p
+            class="text-sm md:text-base lg:text-md opacity-90 leading-relaxed max-w-2xl mx-auto"
+          >
+            Every ingredient and dosage is third-party tested.<br
+              class="hidden md:block"
+            />
+            This guarantees that you know exactly what you're putting into your
+            body.
+          </p>
+
+          <div class="mt-8">
+            <a
+              href="#"
+              class="inline-block bg-[#FCA5A5] hover:bg-white text-[#8B0000] font-bold text-xs md:text-sm py-3 px-8 rounded-full uppercase tracking-wider transition-colors duration-300"
+            >
+              View Third Party Results
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 items-start mb-16"
+        >
+          <div class="flex flex-col items-center">
+            <h3 class="font-serif text-2xl md:text-3xl mb-2">More Energy</h3>
+            <div
+              class="font-serif text-6xl md:text-7xl lg:text-8xl pb-8 font-normal"
+            >
+              <span class="counter" data-target="95">0</span>%
+            </div>
+            <p
+              class="text-xs md:text-sm leading-relaxed opacity-90 max-w-[200px]"
+            >
+              Of participants felt a noticeable boost in daily energy
+            </p>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <h3 class="font-serif text-2xl md:text-3xl mb-2">
+              A Healthier Gut
+            </h3>
+            <div
+              class="font-serif text-6xl md:text-7xl lg:text-8xl pb-8 font-normal"
+            >
+              <span class="counter" data-target="85">0</span>%
+            </div>
+            <p
+              class="text-xs md:text-sm leading-relaxed opacity-90 max-w-[200px]"
+            >
+              Of participants experienced better digestion and less bloating
+            </p>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <h3 class="font-serif text-2xl md:text-3xl mb-2">Sleep Better</h3>
+            <div
+              class="font-serif text-6xl md:text-7xl lg:text-8xl pb-8 font-normal"
+            >
+              <span class="counter" data-target="80">0</span>%
+            </div>
+            <p
+              class="text-xs md:text-sm leading-relaxed opacity-90 max-w-[200px]"
+            >
+              Participants reported getting better sleep
+            </p>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <h3 class="font-serif text-2xl md:text-3xl mb-2">
+              Perform Sharper
+            </h3>
+            <div
+              class="font-serif text-6xl md:text-7xl lg:text-8xl pb-8 font-normal"
+            >
+              <span class="counter" data-target="75">0</span>%
+            </div>
+            <p
+              class="text-xs md:text-sm leading-relaxed opacity-90 max-w-[200px]"
+            >
+              Of participants noticed sharper focus and improved mental clarity
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="text-[10px] md:text-xs opacity-70 max-w-3xl mx-auto border-t border-white/20 pt-6"
+        >
+          Results based on a 12-Week Randomized, Controlled, Clinical Trial
+          conducted by the
+          <span class="underline">San Francisco Research Institute</span>.
+        </div>
+      </div>
+    </section>
+
+    <div class="container mx-auto px-4 md:px-8 lg:px-20 py-20">
+      <div class="mb-8 text-left">
+        <h2
+          class="text-2xl md:text-3xl font-bold text-[#50000B] mb-4"
+          style="font-family: 'Playfair Display', serif"
+        >
+          Premium Core Nutrition
+        </h2>
+
+        <div
+          class="flex flex-wrap items-center text-xs md:text-sm text-gray-700 gap-y-2 gap-x-4 md:gap-x-8"
+        >
+          <div class="flex items-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 md:h-5 md:w-5 text-[#A50011] mr-2"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>30-Day money back guarantee</span>
+          </div>
+          <div class="flex items-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 md:h-5 md:w-5 text-[#A50011] mr-2"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>Update or cancel anytime</span>
+          </div>
+          <div class="flex items-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 md:h-5 md:w-5 text-[#A50011] mr-2"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>Free shipping for all subscriptions</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+      >
+        <div class="group relative">
+          <div
+            class="relative image-hover-container rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+          >
+            <img
+              src="/images/change-1.jpeg"
+              alt="David Beckham drinking"
+              class="w-full h-80 object-cover transition-opacity duration-300 ease-in-out"
+            />
+            <img
+              src="/images/change-3.jpeg"
+              alt="IM8 Products"
+              class="absolute top-0 left-0 w-full h-80 object-cover secondary-image"
+            />
+
+            <div
+              class="absolute bottom-4 left-0 right-0 text-right card-hover-button px-4"
+            >
+              <button
+                class="bg-white hover:bg-gray-100 text-[#50000B] font-bold py-2 px-4 text-xs md:text-sm rounded-full shadow-lg transition-colors"
+              >
+                ADD TO CART
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 text-left">
+            <span
+              class="bg-[#A50011] text-white text-[10px] md:text-xs font-bold py-1 px-3 rounded-full uppercase tracking-wide"
+              >FEEL AMAZING TODAY</span
+            >
+            <h3
+              class="text-lg md:text-xl font-bold text-[#50000B] mt-3 leading-tight"
+              style="font-family: 'Playfair Display', serif"
+            >
+              Daily Ultimate Essentials:<br />All-in-One Supplement
+            </h3>
+            <p class="text-gray-700 text-sm mt-2 leading-relaxed">
+              Core nutrition with 92 nutrient-rich ingredients in one delicious
+              drink.
+            </p>
+            <p class="text-[#A50011] font-bold mt-3 text-base">From 445 zł</p>
+          </div>
+        </div>
+
+        <div class="group relative">
+          <div
+            class="relative image-hover-container rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+          >
+            <img
+              src="/images/change-2.jpeg"
+              alt="IM8 Products"
+              class="w-full h-80 object-cover transition-opacity duration-300 ease-in-out"
+            />
+            <img
+              src="/images/change-3.jpeg"
+              alt="David Beckham with products"
+              class="absolute top-0 left-0 w-full h-80 object-cover secondary-image"
+            />
+
+            <div
+              class="absolute bottom-4 left-0 right-0 text-right card-hover-button px-4"
+            >
+              <button
+                class="bg-white hover:bg-gray-100 text-[#50000B] font-bold py-2 px-4 text-xs md:text-sm rounded-full shadow-lg transition-colors"
+              >
+                ADD TO CART
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 text-left">
+            <span
+              class="bg-[#A50011] text-white text-[10px] md:text-xs font-bold py-1 px-3 rounded-full uppercase tracking-wide"
+              >STAY YOUNG TOMORROW</span
+            >
+            <h3
+              class="text-lg md:text-xl font-bold text-[#50000B] mt-3 leading-tight"
+              style="font-family: 'Playfair Display', serif"
+            >
+              Daily Ultimate Longevity:<br />Healthy Aging
+            </h3>
+            <p class="text-gray-700 text-sm mt-2 leading-relaxed">
+              The World’s first supplement scientifically formulated to support
+              all 12 hallmarks of aging.
+            </p>
+            <p class="text-[#A50011] font-bold mt-3 text-base">From 593 zł</p>
+          </div>
+        </div>
+
+        <div class="group relative">
+          <div
+            class="relative image-hover-container rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+          >
+            <img
+              src="/images/change-3.jpeg"
+              alt="David Beckham with products"
+              class="w-full h-80 object-cover transition-opacity duration-300 ease-in-out"
+            />
+            <img
+              src="/images/change-1.jpeg"
+              alt="IM8 Products"
+              class="absolute top-0 left-0 w-full h-80 object-cover secondary-image"
+            />
+
+            <div
+              class="absolute bottom-4 left-0 right-0 text-right card-hover-button px-4"
+            >
+              <button
+                class="bg-white hover:bg-gray-100 text-[#50000B] font-bold py-2 px-4 text-xs md:text-sm rounded-full shadow-lg transition-colors"
+              >
+                ADD TO CART
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 text-left">
+            <span
+              class="bg-[#A50011] text-white text-[10px] md:text-xs font-bold py-1 px-3 rounded-full uppercase tracking-wide"
+              >THE ULTIMATE DAILY RITUAL</span
+            >
+            <h3
+              class="text-lg md:text-xl font-bold text-[#50000B] mt-3 leading-tight"
+              style="font-family: 'Playfair Display', serif"
+            >
+              The Beckham Stack:<br />Essentials + Longevity Set
+            </h3>
+            <p class="text-gray-700 text-sm mt-2 leading-relaxed">
+              Daily Ultimate Essentials and Daily Ultimate Longevity.
+            </p>
+            <p class="text-[#A50011] font-bold mt-3 text-base">From 889 zł</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-16">
+      <div
+        class="bg-[#FCE8E8] rounded-lg p-6 md:px-10 max-w-7xl sm:mx-48 border mb-20 border-red-800"
+      >
+        <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+          <div class="flex-shrink-0 flex items-center space-x-4">
+            <img
+              src="/images/NSF_Contents.svg"
+              class="h-24 w-auto object-contain"
+              alt="NSF Contents Certified"
+            />
+            <img
+              src="/images/NSF_Sport.svg"
+              class="h-24 w-auto object-contain"
+              alt="NSF Sport Certified"
+            />
+          </div>
+          <div class="text-center md:text-left flex-1">
+            <h2 class="text-xl md:text-2xl font-bold text-[#A50011] mb-4">
+              NSF SPORT CERTIFIED
+            </h2>
+            <p class="text-sm text-gray-700 mb-4 leading-relaxed">
+              Every ingredient in Daily Ultimate Essentials is third-party
+              tested and NSF Certified for Sport, ensuring it's free from over
+              280 banned substances, heavy metals, and contaminants. Our
+              rigorous quality standards exceed industry requirements, making
+              our formula trusted by athletes and sports leagues, including
+              WADA, NFL, MLB, NHL, and PGA.
+            </p>
+            <a
+              href="#"
+              class="text-sm md:text-base font-bold text-[#A50011] underline hover:text-[#8B0000] transition-colors"
+              >View Third-Party Testing Results</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="mt-4 bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] rounded-2xl p-6 md:px-8 md:py-6 sm:mx-20 border border-pink-100"
+      >
+        <div
+          class="flex flex-col md:flex-row items-center justify-between gap-6"
+        >
+          <div
+            class="flex flex-col md:flex-row items-center gap-4 flex-shrink-0 w-full md:w-auto"
+          >
+            <h3
+              class="md:hidden text-2xl font-serif text-[#50000B] font-bold text-left w-full mb-2"
+            >
+              IM8 checks<br />all the boxes
+            </h3>
+
+            <div class="flex justify-end w-full md:w-auto gap-4">
+              <img
+                src="/images/nf-save-2.svg"
+                class="h-16 md:h-20 w-auto object-contain hidden sm:block"
+                alt="Third Party Tested"
+              />
+              <img
+                src="/images/nsf-22.svg"
+                class="h-16 md:h-20 w-auto object-contain hidden sm:block"
+                alt="Non GMO"
+              />
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-2 md:flex md:flex-wrap md:justify-start items-start md:items-center gap-x-6 gap-y-3 w-full text-sm font-medium text-[#A50011]"
+          >
+            <div class="flex items-center text-xl">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-5 h-5 mr-1.5 flex-shrink-0 text-[#A50011]"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Vegan
+            </div>
+
+            <div class="flex items-center text-xl">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-5 h-5 mr-1.5 flex-shrink-0 text-[#A50011]"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Allergen-free
+            </div>
+
+            <div class="flex items-center text-xl">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-5 h-5 mr-1.5 flex-shrink-0 text-[#A50011]"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Gluten-free
+            </div>
+
+            <div class="flex items-center text-xl">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-5 h-5 mr-1.5 flex-shrink-0 text-[#A50011]"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              No artificial flavors
+            </div>
+
+            <div class="flex items-center text-xl">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-5 h-5 mr-1.5 flex-shrink-0 text-[#A50011]"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              No added sugar
+            </div>
+
+            <div class="flex items-center text-xl">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-5 h-5 mr-1.5 flex-shrink-0 text-[#A50011]"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              No artificial sweeteners
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-16 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-[#50000B] mb-4 font-serif">
+        BACKED BY WORLD-CLASS SCIENTIFIC EXPERTISE
+      </h2>
+      <h3 class="text-lg text-gray-700 mb-8">
+        Meet the Experts Behind IM8's Revolutionary Formula
+      </h3>
+      <p
+        class="text-sm md:text-base text-gray-600 max-w-3xl mx-auto mb-12 leading-relaxed"
+      >
+        Our Scientific Advisory Board brings together leading experts in
+        nutrition, medicine, and performance science. This distinguished team
+        has collaborated to develop a formula that represents the cutting edge
+        of nutritional science.
+      </p>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:mx-14"
+      >
+        <div
+          class="bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] rounded-xl lg:min-h-[200px] overflow-hidden flex shadow-sm border border-pink-100 relative group text-left h-full"
+        >
+          <div class="w-1/3 relative">
+            <img
+              src="/images/Frame_1.webp"
+              alt="Prof. Suzanne Devkota"
+              class="h-full w-full object-cover absolute inset-0"
+            />
+          </div>
+          <div class="w-2/3 p-5 pr-12 flex flex-col">
+            <h4
+              class="text-lg font-bold text-[#50000B] mb-1 leading-tight font-serif"
+            >
+              Prof. Suzanne Devkota
+            </h4>
+            <p class="text-xs md:text-sm text-gray-700 leading-snug">
+              Director of Cedars-Sinai Human Microbiome Research Institute
+            </p>
+          </div>
+          <button
+            onclick="openModal(this)"
+            data-name="Prof. Suzanne Devkota"
+            data-role="Director of Cedars-Sinai Human Microbiome Research Institute"
+            data-image="/images/Frame_1.webp"
+            data-bio="Prof. Suzanne Devkota is a leading expert in microbiome research and its impact on human health, with over 15 years of experience in the field.<br><br>She is an Associate Professor at Cedars-Sinai Medical Center and the Director of the Microbiome Research Institute.<br><br>Prof. Devkota's groundbreaking work focuses on understanding the role of the gut microbiome in chronic diseases, including inflammatory bowel disease, obesity, and diabetes."
+            class="absolute bottom-4 right-3 flex items-center justify-center w-8 h-8 bg-white rounded-full border border-pink-200 cursor-pointer transition-transform duration-300 hover:scale-110 group-hover:bg-white shadow-sm z-20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="#A50011"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] lg:min-h-[200px] rounded-xl overflow-hidden flex shadow-sm border border-pink-100 relative group text-left h-full"
+        >
+          <div class="w-1/3 relative">
+            <img
+              src="/images/Frame_2.webp"
+              alt="Dr. James L. Green"
+              class="h-full w-full object-cover absolute inset-0"
+            />
+          </div>
+          <div class="w-2/3 p-5 pr-12 flex flex-col">
+            <h4
+              class="text-lg font-bold text-[#50000B] mb-1 leading-tight font-serif"
+            >
+              Dr. James L. Green
+            </h4>
+            <p class="text-xs md:text-sm text-gray-700 leading-snug">
+              Former Chief Scientist of NASA
+            </p>
+          </div>
+          <button
+            onclick="openModal(this)"
+            data-name="Dr. James L. Green"
+            data-role="Former Chief Scientist of NASA"
+            data-image="/images/Frame_2.webp"
+            data-bio="Dr. James L. Green served as NASA's Chief Scientist, playing a pivotal role in shaping the agency's strategic direction and scientific research.<br><br>With a career spanning decades at NASA, he has overseen numerous missions to understand our solar system and the universe beyond."
+            class="absolute bottom-4 right-3 flex items-center justify-center w-8 h-8 bg-white rounded-full border border-pink-200 cursor-pointer transition-transform duration-300 hover:scale-110 shadow-sm z-20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="#A50011"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] rounded-xl lg:min-h-[200px] overflow-hidden flex shadow-sm border border-pink-100 relative group text-left h-full"
+        >
+          <div class="w-1/3 relative">
+            <img
+              src="/images/Frame_3.webp"
+              alt="Dr. Dawn Mussallem"
+              class="h-full w-full object-cover absolute inset-0"
+            />
+          </div>
+          <div class="w-2/3 p-5 pr-12 flex flex-col">
+            <h4
+              class="text-lg font-bold text-[#50000B] mb-1 leading-tight font-serif"
+            >
+              Dr. Dawn Mussallem
+            </h4>
+            <p class="text-xs md:text-sm text-gray-700 leading-snug">
+              CMO of Fountain Life & Integrative Oncologist at Mayo Clinic
+            </p>
+          </div>
+          <button
+            onclick="openModal(this)"
+            data-name="Dr. Dawn Mussallem"
+            data-role="CMO of Fountain Life & Integrative Oncologist at Mayo Clinic"
+            data-image="/images/Frame_3.webp"
+            data-bio="Dr. Dawn Mussallem is a renowned integrative oncologist and the Chief Medical Officer of Fountain Life. She combines cutting-edge medical science with holistic approaches to patient care."
+            class="absolute bottom-4 right-3 flex items-center justify-center w-8 h-8 bg-white rounded-full border border-pink-200 cursor-pointer transition-transform duration-300 hover:scale-110 shadow-sm z-20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="#A50011"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] lg:min-h-[200px] rounded-xl overflow-hidden flex shadow-sm border border-pink-100 relative group text-left h-full"
+        >
+          <div class="w-1/3 relative">
+            <img
+              src="/images/Frame_4.webp"
+              alt="Dr. James DiNicolantonio"
+              class="h-full w-full object-cover absolute inset-0"
+            />
+          </div>
+          <div class="w-2/3 p-5 pr-12 flex flex-col">
+            <h4
+              class="text-lg font-bold text-[#50000B] mb-1 leading-tight font-serif"
+            >
+              Dr. James DiNicolantonio
+            </h4>
+            <p class="text-xs md:text-sm text-gray-700 leading-snug">
+              Cardiovascular Research Scientist and Doctor of Pharmacy
+            </p>
+          </div>
+          <button
+            onclick="openModal(this)"
+            data-name="Dr. James DiNicolantonio"
+            data-role="Cardiovascular Research Scientist and Doctor of Pharmacy"
+            data-image="/images/Frame_4.webp"
+            data-bio="Dr. James DiNicolantonio is a cardiovascular research scientist and doctor of pharmacy at Saint Luke's Mid America Heart Institute in Kansas City, Missouri."
+            class="absolute bottom-4 right-3 flex items-center justify-center w-8 h-8 bg-white rounded-full border border-pink-200 cursor-pointer transition-transform duration-300 hover:scale-110 shadow-sm z-20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="#A50011"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] rounded-xl lg:min-h-[200px] overflow-hidden flex shadow-sm border border-pink-100 relative group text-left h-full"
+        >
+          <div class="w-1/3 relative">
+            <img
+              src="/images/Frame_5.webp"
+              alt="Dr. Jeremy London"
+              class="h-full w-full object-cover absolute inset-0"
+            />
+          </div>
+          <div class="w-2/3 p-5 pr-12 flex flex-col">
+            <h4
+              class="text-lg font-bold text-[#50000B] mb-1 leading-tight font-serif"
+            >
+              Dr. Jeremy London
+            </h4>
+            <p class="text-xs md:text-sm text-gray-700 leading-snug">
+              Board Certified Cardiovascular Surgeon
+            </p>
+          </div>
+          <button
+            onclick="openModal(this)"
+            data-name="Dr. Jeremy London"
+            data-role="Board Certified Cardiovascular Surgeon"
+            data-image="/images/Frame_5.webp"
+            data-bio="Dr. Jeremy London is a Board Certified Cardiovascular Surgeon with extensive experience in heart health and surgical interventions."
+            class="absolute bottom-4 right-3 flex items-center justify-center w-8 h-8 bg-white rounded-full border border-pink-200 cursor-pointer transition-transform duration-300 hover:scale-110 shadow-sm z-20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="#A50011"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] rounded-xl lg:min-h-[200px] overflow-hidden flex shadow-sm border border-pink-100 relative group text-left h-full"
+        >
+          <div class="w-1/3 relative">
+            <img
+              src="/images/Frame_6.webp"
+              alt="Dr. Amy Shah"
+              class="h-full w-full object-cover absolute inset-0"
+            />
+          </div>
+          <div class="w-2/3 p-5 pr-12 flex flex-col">
+            <h4
+              class="text-lg font-bold text-[#50000B] mb-1 leading-tight font-serif"
+            >
+              Dr. Amy Shah
+            </h4>
+            <p class="text-xs md:text-sm text-gray-700 leading-snug">
+              Double-Board Certified Physician & Host of Podcast "Save Yourself"
+            </p>
+          </div>
+          <button
+            onclick="openModal(this)"
+            data-name="Dr. Amy Shah"
+            data-role='Double-Board Certified Physician & Host of Podcast "Save Yourself"'
+            data-image="/images/Frame_6.webp"
+            data-bio="Dr. Amy Shah is a double-board certified medical doctor and wellness expert who specializes in food allergies, hormones, and gut health."
+            class="absolute bottom-4 right-3 flex items-center justify-center w-8 h-8 bg-white rounded-full border border-pink-200 cursor-pointer transition-transform duration-300 hover:scale-110 shadow-sm z-20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="#A50011"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] rounded-xl lg:min-h-[200px] overflow-hidden flex shadow-sm border border-pink-100 relative group text-left h-full"
+        >
+          <div class="w-1/3 relative">
+            <img
+              src="/images/Frame_7.webp"
+              alt="Dr. Ara Suppiah"
+              class="h-full w-full object-cover absolute inset-0"
+            />
+          </div>
+          <div class="w-2/3 p-5 pr-12 flex flex-col">
+            <h4
+              class="text-lg font-bold text-[#50000B] mb-1 leading-tight font-serif"
+            >
+              Dr. Ara Suppiah
+            </h4>
+            <p class="text-xs md:text-sm text-gray-700 leading-snug">
+              Double-Board Certified Physician & Host of Podcast "Save Yourself"
+            </p>
+          </div>
+          <button
+            onclick="openModal(this)"
+            data-name="Dr. Ara Suppiah"
+            data-role='Double-Board Certified Physician & Host of Podcast "Save Yourself"'
+            data-image="/images/Frame_7.webp"
+            data-bio="Dr. Dr. Ara Suppiah is a double-board certified medical doctor and wellness expert who specializes in food allergies, hormones, and gut health."
+            class="absolute bottom-4 right-3 flex items-center justify-center w-8 h-8 bg-white rounded-full border border-pink-200 cursor-pointer transition-transform duration-300 hover:scale-110 shadow-sm z-20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="#A50011"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] rounded-xl lg:min-h-[200px] overflow-hidden flex shadow-sm border border-pink-100 relative group text-left h-full"
+        >
+          <div class="w-1/3 relative">
+            <img
+              src="/images/Frame_8.webp"
+              alt="Dr. Darshan Shah"
+              class="h-full w-full object-cover absolute inset-0"
+            />
+          </div>
+          <div class="w-2/3 p-5 pr-12 flex flex-col">
+            <h4
+              class="text-lg font-bold text-[#50000B] mb-1 leading-tight font-serif"
+            >
+              Dr. Darshan Shah
+            </h4>
+            <p class="text-xs md:text-sm text-gray-700 leading-snug">
+              Double-Board Certified Physician & Host of Podcast "Save Yourself"
+            </p>
+          </div>
+          <button
+            onclick="openModal(this)"
+            data-name="Dr. Darshan Shah"
+            data-role='Double-Board Certified Physician & Host of Podcast "Save Yourself"'
+            data-image="/images/Frame_8.webp"
+            data-bio="Dr. Darshan Shah is a double-board certified medical doctor and wellness expert who specializes in food allergies, hormones, and gut health."
+            class="absolute bottom-4 right-3 flex items-center justify-center w-8 h-8 bg-white rounded-full border border-pink-200 cursor-pointer transition-transform duration-300 hover:scale-110 shadow-sm z-20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="#A50011"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-[#FCE8E8] to-[#FCF4F4] rounded-xl lg:min-h-[200px] overflow-hidden flex shadow-sm border border-pink-100 relative group text-left h-full"
+        >
+          <div class="w-1/3 relative">
+            <img
+              src="/images/Frame_9.webp"
+              alt="Simon Hill"
+              class="h-full w-full object-cover absolute inset-0"
+            />
+          </div>
+          <div class="w-2/3 p-5 pr-12 flex flex-col">
+            <h4
+              class="text-lg font-bold text-[#50000B] mb-1 leading-tight font-serif"
+            >
+              Simon Hill
+            </h4>
+            <p class="text-xs md:text-sm text-gray-700 leading-snug">
+              Double-Board Certified Physician & Host of Podcast "Save Yourself"
+            </p>
+          </div>
+          <button
+            onclick="openModal(this)"
+            data-name="Simon Hill"
+            data-role='Double-Board Certified Physician & Host of Podcast "Save Yourself"'
+            data-image="/images/Frame_9.webp"
+            data-bio="Simon Hill is a double-board certified medical doctor and wellness expert who specializes in food allergies, hormones, and gut health."
+            class="absolute bottom-4 right-3 flex items-center justify-center w-8 h-8 bg-white rounded-full border border-pink-200 cursor-pointer transition-transform duration-300 hover:scale-110 shadow-sm z-20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="#A50011"
+              class="w-5 h-5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.5v15m7.5-7.5h-15"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      id="expertModal"
+      class="fixed inset-0 z-50 hidden"
+      aria-labelledby="modal-title"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        class="fixed inset-0 bg-black bg-opacity-60 transition-opacity cursor-pointer"
+        onclick="closeModal()"
+      ></div>
+
+      <div class="fixed inset-0 z-10 overflow-y-auto">
+        <div
+          class="flex min-h-full items-center justify-center p-4 text-center sm:p-0"
+        >
+          <div
+            class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-xl transition-all w-full max-w-4xl flex flex-col md:flex-row h-auto md:h-[600px]"
+          >
+            <button
+              type="button"
+              onclick="closeModal()"
+              class="absolute top-4 right-4 z-20 text-gray-400 hover:text-gray-600 focus:outline-none"
+            >
+              <svg
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+
+            <div
+              class="w-full md:w-5/12 h-64 md:h-full relative bg-gray-100 flex-shrink-0"
+            >
+              <img
+                id="modalImage"
+                src=""
+                alt=""
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+            </div>
+
+            <div
+              class="w-full md:w-7/12 p-8 md:p-10 flex flex-col overflow-y-auto no-scrollbar"
+            >
+              <div class="mb-6">
+                <h3
+                  id="modalName"
+                  class="text-3xl font-bold text-[#50000B] font-serif mb-3"
+                ></h3>
+                <p
+                  id="modalRole"
+                  class="text-base font-semibold text-[#50000B]"
+                ></p>
+              </div>
+
+              <div class="flex-grow">
+                <div
+                  id="modalBio"
+                  class="text-gray-600 text-sm md:text-base leading-relaxed space-y-4"
+                ></div>
+              </div>
+
+              <div class="mt-8 pt-4 flex justify-center md:justify-start">
+                <a
+                  href="#"
+                  class="inline-block bg-[#A50011] hover:bg-[#8B000E] text-white font-bold py-3 px-10 rounded-full transition-colors duration-300 uppercase tracking-wide text-sm"
+                >
+                  LEARN MORE
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="bg-brand-light-pink border border-brand-pink mb-20 rounded-xl p-8 md:p-12 max-w-5xl mx-4 sm:mx-auto relative"
+    >
+      <div
+        class="text-brand-pink text-6xl md:text-7xl font-serif absolute top-6 left-6 md:top-8 md:left-8"
+      >
+        “
+      </div>
+
+      <div class="relative z-10 px-6 pt-8 pb-2 md:px-12 md:pt-4">
+        <p
+          class="text-brand-pink text-lg md:text-2xl leading-relaxed text-center font-medium"
+        >
+          As a doctor, I’m passionate about science-backed nutrition. IM8’s
+          commitment to third-party testing and rigorous clinical trials gives
+          me complete confidence. I use it daily for trusted, optimal health
+          support.
+        </p>
+
+        <div
+          class="text-brand-pink text-6xl md:text-7xl font-serif absolute bottom-16 right-6 md:bottom-12 md:right-8"
+        >
+          ”
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col md:flex-row items-center justify-center mt-8 space-y-4 md:space-y-0 md:space-x-4"
+      >
+        <img
+          src="/images/Frame_1.webp"
+          alt="Dr. Amy Shah"
+          class="w-20 h-20 rounded-full object-cover"
+        />
+
+        <div class="text-brand-pink text-center md:text-left">
+          <p class="font-bold text-lg">— Dr. Amy Shah,</p>
+          <p class="text-sm md:text-base">
+            Double-Board Certified Physician & Host of Podcast “Save Yourself”
+          </p>
+          <p class="text-sm md:text-base italic">@dramyshah</p>
+        </div>
+      </div>
+    </div>
+
+    <section
+      class="relative w-full bg-[url('/images/main-bg.webp')] bg-cover bg-center flex items-center justify-center overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 bg-[#8B1E24]/90 mix-blend-multiply z-0"
+      ></div>
+
+      <div class="container mx-auto px-6 py-12 md:px-12 relative z-10">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center"
+        >
+          <div
+            class="text-white sm:ml-20 flex flex-col justify-center order-2 lg:order-1"
+          >
+            <h2
+              class="text-3xl md:text-4xl font-medium uppercase leading-tight mb-8 tracking-wide"
+            >
+              A Note From<br />
+              David Beckham
+            </h2>
+
+            <div class="block sm:hidden flex justify-center items-center mb-10">
+              <div
+                class="w-full max-w-md lg:max-w-[500px] rounded-[15px] overflow-hidden transform"
+              >
+                <video
+                  class="w-full h-full object-cover aspect-[3/4]"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  poster="/path/to/placeholder-image.jpg"
+                >
+                  <source src="/vidio/bg-2.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+            <div
+              class="space-y-6 text-sm md:text-[14px] leading-relaxed font-light opacity-95 text-white"
+            >
+              <p>
+                I’ve been fortunate to work with some of the world’s top medical
+                professionals, nutrition experts, and fitness coaches throughout
+                my life. Their guidance has always been crucial to my health.
+                Since retiring from football, I’ve focused even more on eating
+                well and staying informed about the latest science in health and
+                supplements.
+              </p>
+              <p>
+                Supplements have been a part of my daily routine for years, but
+                I’ve often felt overwhelmed by how many different products it
+                takes to truly support your body. That’s why IM8 is so different
+                — it’s simplified everything for me.
+              </p>
+              <p>
+                Since taking IM8 daily, I’ve genuinely felt better — more
+                energy, better focus, and just a stronger sense of overall
+                wellness. And one of the best parts? It tastes amazing — like a
+                refreshing blend of acai and mixed berries. It’s something I
+                look forward to drinking every morning.
+              </p>
+              <p>
+                I’ve shared IM8 with my friends and family, and everyone’s felt
+                the difference — whether it’s more energy, better sleep or just
+                feeling like they’re finally on top of their health. That’s what
+                it’s all about.
+              </p>
+              <p>
+                We’ve built a world-class scientific advisory board with leaders
+                in medicine, nutrition, and even space science. Every ingredient
+                in IM8 is selected with intention and backed by rigorous
+                research. That’s what makes it different — and why I trust it
+                for my own health.
+              </p>
+              <p>
+                For me, taking care of my health means being present for my
+                family and living fully, every day. IM8 helps me do that — and I
+                am so proud of what we’ve built.
+              </p>
+            </div>
+
+            <div class="mt-10">
+              <p class="font-bold text-lg tracking-wider">David Beckham</p>
+              <p
+                class="text-sm font-light opacity-80 uppercase tracking-widest mt-1"
+              >
+                Co-Founding Partner
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="flex pl-10 justify-center items-center order-1 lg:order-2 hidden sm:block"
+          >
+            <div
+              class="w-full max-w-md lg:max-w-[500px] rounded-[15px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] transform"
+            >
+              <video
+                class="w-full h-full object-cover aspect-[3/4]"
+                autoplay
+                loop
+                muted
+                playsinline
+                poster="/path/to/placeholder-image.jpg"
+              >
+                <source src="/vidio/bg-2.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="bg-brand-beige py-16 md:py-24 flex flex-col items-center justify-center"
+    >
+      <div class="text-center mb-12 px-4">
+        <h2
+          class="text-3xl md:text-4xl font-medium text-brand-red leading-tight"
+        >
+          REPLACE YOUR DAILY SUPPLEMENTS<br class="hidden md:inline" />
+          <span class="block mt-2 md:mt-4"
+            >WITH <span class="italic">ONE DRINK</span></span
+          >
+        </h2>
+      </div>
+
+      <div class="w-full max-w-md md:max-w-lg lg:max-w-2xl px-4">
+        <img
+          src="/images/replace.webp"
+          alt="I.M.8 Daily Ultimate Essentials + Hydration product set with a glass of the drink"
+          class="w-full h-[350px] object-contain"
+        />
+      </div>
+    </section>
+
+    <section class="py-16 px-4 md:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-4xl mx-auto mb-12">
+        <h2 class="text-2xl font-bold mb-6">
+          Save Money, Time And Simplify Your Routine With IM8
+        </h2>
+        <p class="text-sm md:text-base leading-relaxed opacity-90">
+          The average health-conscious consumer spends hundreds of dollars
+          monthly on multiple supplements, each addressing only one aspect of
+          health. IM8 Daily Ultimate Essentials consolidates 16 common
+          supplements into one comprehensive formula.
+        </p>
+      </div>
+
+      <div
+        id="card-grid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+      ></div>
+
+      <div class="text-center mt-12">
+        <button
+          id="toggleBtn"
+          onclick="toggleCards()"
+          class="bg-brand-red text-white text-sm font-bold py-3 px-10 rounded-full hover:opacity-90 transition-all shadow-md"
+        >
+          VIEW ALL
+        </button>
+      </div>
+    </section>
+
+    <div style="background-color: #f9f4f2; color: #3f0a0e">
+      <section
+        class="py-12 lg:py-20 px-4 lg:pr-40 max-w-[1400px] mx-auto w-full relative"
+        style=""
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-0 items-center relative"
+        >
+          <div
+            class="lg:col-span-5 flex flex-col items-center lg:items-start relative order-1"
+          >
+            <div
+              class="absolute -top-20 -left-20 lg:-top-32 lg:-left-32 w-[120%] h-[160%] pointer-events-none z-0"
+            >
+              <div
+                class="absolute inset-0 bg-[url('/images/medicine.webp')] bg-contain bg-no-repeat bg-center opacity-60 lg:opacity-80"
+              ></div>
+              <div
+              class="absolute my-10 inset-0 bg-gradient-to-r from-[#F9F4F2] via-[#F9F4F2]/80 to-transparent"
+            ></div>
+              <div
+                class="absolute inset-0 bg-gradient-to-b from-[#F9F4F2] via-transparent to-[#F9F4F2] sm:mt-10 sm:mb-24"
+              ></div>
+            </div>
+
+            <div
+              class="relative z-10 w-full text-center lg:text-left px-4 lg:pl-4 mb-8 lg:mb-80"
+            >
+              <h1
+                class="font-serif text-3xl md:text-4xl font-medium leading-[1.15] mb-6 lg:mb-8 text-[#3F0A0E]"
+              >
+                Replaces<br />
+                16 Supplements.<br />
+                Saving You Money.
+              </h1>
+
+              <button
+                class="bg-[#B80C18] text-white text-xs lg:text-[13px] font-bold py-3 px-8 lg:py-4 lg:px-10 rounded-full shadow-xl hover:bg-[#960a13] transition-transform transform hover:-translate-y-0.5 tracking-wider"
+              >
+                VIEW SUPPLEMENT FACTS
+              </button>
+            </div>
+
+            <div
+              class="hidden lg:block relative z-30 lg:absolute lg:-right-12 lg:bottom-0 transition-transform duration-300"
+            >
+              <div
+                class="bg-brand-dark rounded-full w-[260px] h-[260px] flex flex-col justify-center items-center text-white text-center p-6 shadow-2xl"
+              >
+                <span
+                  class="text-[10px] uppercase tracking-[0.2em] font-medium mb-1 opacity-90"
+                  >ANNUAL SAVINGS</span
+                >
+                <span class="text-3xl font-serif font-bold mb-1 leading-tight"
+                  >$2,532 - $3,000</span
+                >
+                <span class="text-xl font-serif font-bold mb-1">per year</span>
+                <span class="text-[11px] opacity-80 font-light mt-1"
+                  >when switching to IM8</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="lg:col-span-3 flex justify-center relative z-20 my-4 lg:my-0 lg:-ml-12 order-2"
+          >
+            <div
+              class="relative w-full max-w-[320px] lg:max-w-full flex justify-center"
+            >
+              <img
+                src="/images/box.webp"
+                alt="IM8 Daily Ultimate Essentials Box"
+                class="w-[60%] lg:w-[85%] h-auto object-contain drop-shadow-2xl mx-auto transform lg:scale-110 origin-center relative z-10"
+              />
+
+              <div
+                class="lg:hidden absolute -right-4 top-0 z-20 scale-75 transform translate-x-4 -translate-y-4"
+              >
+                <div
+                  class="bg-brand-dark rounded-full w-[200px] h-[200px] flex flex-col justify-center items-center text-white text-center p-4 shadow-xl rotate-6"
+                >
+                  <span
+                    class="text-[8px] uppercase tracking-[0.2em] font-medium mb-1 opacity-90"
+                    >ANNUAL SAVINGS</span
+                  >
+                  <span class="text-xl font-serif font-bold mb-1 leading-tight"
+                    >$2,532 - $3,000</span
+                  >
+                  <span class="text-sm font-serif font-bold mb-1"
+                    >per year</span
+                  >
+                  <span
+                    class="text-[9px] opacity-80 font-light mt-1 leading-tight"
+                    >when switching<br />to IM8</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 pl-0 lg:pl-12 relative z-30 order-3 w-full">
+            <div
+              class="border border-[#8B1E24]/30 rounded-[24px] p-6 bg-white/40 lg:border-none lg:bg-transparent lg:p-0"
+            >
+              <h3
+                class="hidden lg:block font-serif text-3xl font-medium mb-10 text-left text-[#3F0A0E]"
+              >
+                Monthly breakdown
+              </h3>
+
+              <ul
+                class="space-y-4 text-sm md:text-[14px] font-medium text-[#5a2e36] mb-8 lg:mb-12 w-full"
+              >
+                <li
+                  class="flex items-center justify-between lg:justify-between connector-line"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      class="w-5 h-5 text-[#B80C18] lg:hidden flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Multivitamins, Minerals & Antioxidants</span>
+                  </div>
+                  <span class="opacity-60 tabular-nums text-xs tracking-wider"
+                    >$35 USD</span
+                  >
+                </li>
+
+                <li
+                  class="flex items-center justify-between lg:justify-between connector-line"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      class="w-5 h-5 text-[#B80C18] lg:hidden flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Superfoods, Greens & Fruits</span>
+                  </div>
+                  <span class="opacity-60 tabular-nums text-xs tracking-wider"
+                    >$50 USD</span
+                  >
+                </li>
+
+                <li
+                  class="flex items-center justify-between lg:justify-between connector-line"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      class="w-5 h-5 text-[#B80C18] lg:hidden flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Immunity</span>
+                  </div>
+                  <span class="opacity-60 tabular-nums text-xs tracking-wider"
+                    >$20 USD</span
+                  >
+                </li>
+
+                <li
+                  class="flex items-center justify-between lg:justify-between connector-line"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      class="w-5 h-5 text-[#B80C18] lg:hidden flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Electrolytes</span>
+                  </div>
+                  <span class="opacity-60 tabular-nums text-xs tracking-wider"
+                    >$40 USD</span
+                  >
+                </li>
+
+                <li
+                  class="flex items-center justify-between lg:justify-between connector-line"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      class="w-5 h-5 text-[#B80C18] lg:hidden flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Adaptogens & Super Mushrooms</span>
+                  </div>
+                  <span class="opacity-60 tabular-nums text-xs tracking-wider"
+                    >$30 USD</span
+                  >
+                </li>
+
+                <li
+                  class="flex items-center justify-between lg:justify-between connector-line"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      class="w-5 h-5 text-[#B80C18] lg:hidden flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Prebiotics, Probiotics & Postbiotics</span>
+                  </div>
+                  <span class="opacity-60 tabular-nums text-xs tracking-wider"
+                    >$40 USD</span
+                  >
+                </li>
+
+                <li
+                  class="flex items-center justify-between lg:justify-between connector-line"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      class="w-5 h-5 text-[#B80C18] lg:hidden flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>CoQ10 (Heart Vitality)</span>
+                  </div>
+                  <span class="opacity-60 tabular-nums text-xs tracking-wider"
+                    >$30 USD</span
+                  >
+                </li>
+
+                <li
+                  class="flex items-center justify-between lg:justify-between connector-line"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      class="w-5 h-5 text-[#B80C18] lg:hidden flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>MSM (Joint & Muscle Vitality)</span>
+                  </div>
+                  <span class="opacity-60 tabular-nums text-xs tracking-wider"
+                    >$25 USD</span
+                  >
+                </li>
+
+                <li
+                  class="flex items-center justify-between lg:justify-between connector-line"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      class="w-5 h-5 text-[#B80C18] lg:hidden flex-shrink-0"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Essential Amino Acids</span>
+                  </div>
+                  <span class="opacity-60 tabular-nums text-xs tracking-wider"
+                    >$20 USD</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="mt-6 lg:mt-0 border border-[#8B1E24]/30 rounded-[12px] overflow-hidden bg-transparent"
+            >
+              <div
+                class="px-6 py-4 flex justify-between items-center bg-[#8B1E24]/5 border-b border-[#8B1E24]/10"
+              >
+                <span class="text-[#3F0A0E] font-medium text-sm"
+                  >Your Traditional Supplements</span
+                >
+                <span
+                  class="font-bold text-[#3F0A0E] line-through decoration-1 opacity-60 tabular-nums"
+                  >$290 USD</span
+                >
+              </div>
+              <div
+                class="px-6 py-4 flex justify-between items-center bg-white/60"
+              >
+                <span class="text-[#3F0A0E] font-bold text-base"
+                  >IM8 Daily Ultimate Essentials</span
+                >
+                <span class="font-bold text-[#3F0A0E] text-lg tabular-nums"
+                  >$89 USD</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section
+      class="bg-brand-lightRed bg-grid-pattern min-h-screen flex items-center justify-center p-4 transition-colors duration-500"
+      id="mainBody"
+    >
+      <div class="max-w-6xl w-full">
+        <div class="flex justify-center mb-10">
+          <div
+            class="bg-white rounded-full p-1.5 shadow-md flex items-center relative z-20"
+          >
+            <button
+              onclick="setTheme('red')"
+              id="btn-essentials"
+              class="rounded-full px-8 py-2.5 text-sm font-bold transition-all duration-300 bg-brand-red text-white shadow-sm"
+            >
+              Daily Ultimate Essentials
+            </button>
+            <button
+              onclick="setTheme('yellow')"
+              id="btn-longevity"
+              class="rounded-full px-8 py-2.5 text-sm font-bold transition-all duration-300 text-gray-500 hover:text-gray-800"
+            >
+              Daily Ultimate Longevity
+            </button>
+          </div>
+        </div>
+
+        <div class="text-center mb-12 px-4">
+          <span
+            id="header-badge"
+            class="inline-block bg-brand-red text-white text-[10px] font-bold px-5 py-1.5 rounded-full tracking-[0.15em] uppercase mb-6 theme-transition shadow-lg transform hover:scale-105 transition-transform"
+          >
+            Comprehensive Body Support
+          </span>
+          <h1
+            class="font-serif text-4xl md:text-5xl lg:text-6xl text-brand-red mb-5 theme-transition tracking-tight"
+            id="main-title"
+          >
+            9 Major Organ Systems
+          </h1>
+          <p
+            class="text-gray-600 max-w-2xl mx-auto text-sm md:text-base leading-relaxed opacity-90"
+            id="main-desc"
+          >
+            One serving delivers comprehensive support for your entire body,
+            replacing multiple supplements with a single, powerful formula.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start"
+        >
+          <div class="lg:col-span-5">
+            <div
+              class="grid grid-cols-3 gap-3 md:gap-4"
+              id="essentials-grid"
+            ></div>
+
+            <div
+              class="grid grid-cols-2 gap-4 hidden"
+              id="longevity-grid"
+            ></div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div
+              class="bg-white/80 backdrop-blur-md rounded-[32px] p-8 md:p-12 shadow-2xl border border-white/60 relative overflow-hidden min-h-[420px] flex flex-col justify-center transition-all duration-300 group"
+              id="detail-card"
+            >
+              <div
+                class="absolute right-[0px] bottom-[-20px] opacity-[0.03] pointer-events-none transition-all duration-500 transform group-hover:scale-110"
+                id="bg-watermark"
+              ></div>
+
+              <div class="relative z-10">
+                <div class="flex items-center gap-4 mb-6">
+                  <div
+                    id="card-icon-wrapper"
+                    class="w-14 h-14 rounded-2xl flex items-center justify-center bg-brand-lightRed theme-transition shadow-inner"
+                  >
+                    <svg
+                      class="w-7 h-7 text-brand-red theme-transition"
+                      id="card-small-icon"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    ></svg>
+                  </div>
+                  <span
+                    class="bg-brand-red text-white text-xs font-bold w-7 h-7 flex items-center justify-center rounded-full theme-transition shadow-md"
+                    id="card-index"
+                    >01</span
+                  >
+                </div>
+
+                <div id="card-content-wrapper" class="animate-fade-in-up">
+                  <h2
+                    class="font-serif text-3xl md:text-4xl lg:text-5xl text-brand-red mb-4 theme-transition leading-tight"
+                    id="card-title"
+                  >
+                    Digestive Support
+                  </h2>
+                  <div class="flex items-center gap-3 mb-6">
+                    <span class="h-px w-8 bg-gray-300"></span>
+                    <p
+                      class="text-[10px] md:text-xs font-bold tracking-widest text-gray-500 uppercase"
+                      id="card-subtitle"
+                    >
+                      PREBIOTICS, PROBIOTICS, POSTBIOTICS, ENZYMES
+                    </p>
+                  </div>
+
+                  <p
+                    class="text-gray-600 text-sm md:text-[17px] leading-relaxed mb-8 font-medium opacity-90"
+                    id="card-desc"
+                  >
+                    A complete 4-tier digestive support system featuring 10
+                    Billion CFU of probiotics and clinically proven enzymes to
+                    optimize nutrient absorption and gut health.
+                  </p>
+
+                  <div
+                    class="inline-flex items-center gap-2 bg-gray-50 px-5 py-2.5 rounded-full border border-gray-200 shadow-sm transition-transform hover:scale-105"
+                  >
+                    <svg
+                      class="w-5 h-5 text-brand-red theme-transition"
+                      id="check-icon"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    <span class="text-xs font-bold text-gray-700 tracking-wide"
+                      >Clinically Dosed Ingredients</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-dotted-pattern min-h-screen text-white transition-colors duration-700 overflow-x-hidden" id="app-container">
+       <!-- <div class="fixed inset-0 bg-vignette pointer-events-none z-0"></div> -->
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 py-12">
+    
+    <div class="flex flex-col items-center mb-16">
+      
+      <div class="bg-white/95 backdrop-blur rounded-full p-2.5 shadow-2xl flex items-center relative z-20 mb-10 ring-1 ring-white/20">
+        <button onclick="modifyInterface('primary')" id="ctrl-primary" class="rounded-full px-8 py-3 text-sm font-bold transition-all duration-300 bg-brand-redAccent text-white shadow-md">
+          Daily Ultimate Essentials
+        </button>
+        <button onclick="modifyInterface('advanced')" id="ctrl-advanced" class="rounded-full px-8 py-3 text-sm font-bold transition-all duration-300 text-gray-500 hover:text-gray-800">
+          Daily Ultimate Longevity
+        </button>
+      </div>
+
+      <div class="text-center animate-fade-in-up">
+        <span id="hero-badge" class="inline-block bg-brand-redAccent text-white text-[11px] font-bold px-6 py-2 rounded-full tracking-[0.2em] uppercase mb-6 shadow-lg border border-white/10 transition-colors duration-500">
+          COMPREHENSIVE WELLNESS
+        </span>
+        <h1 id="hero-title" class="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-5 tracking-tight drop-shadow-md">
+          5 Pillars of Total Health
+        </h1>
+        <p id="hero-desc" class="text-white/80 max-w-2xl mx-auto text-base md:text-lg font-light leading-relaxed">
+          A holistic approach to wellness, addressing every dimension of your health with precision-formulated ingredients.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+      
+      <div class="lg:col-span-4 flex flex-col gap-4" id="nav-stack-wrapper">
+      </div>
+
+      <div class="lg:col-span-8">
+        <div id="info-panel-container" class="bg-[#FFF5F5] rounded-[40px] p-8 md:p-12 lg:p-16 h-full shadow-2xl relative overflow-hidden text-gray-800 transition-colors duration-500">
+          
+          <div class="absolute right-[-20px] top-0 opacity-[0.04] pointer-events-none font-serif text-[300px] leading-none select-none transition-all duration-500 font-bold" id="bg-numeral">
+            01
+          </div>
+
+          <div class="flex justify-between items-start mb-8 relative z-10">
+            <div id="feature-icon-holder" class="w-20 h-20 rounded-3xl bg-[#FFE4E6] flex items-center justify-center text-brand-redAccent text-3xl shadow-inner transition-colors duration-500">
+            </div>
+            <span id="feature-tag" class="bg-brand-redAccent text-white text-[10px] font-bold px-4 py-1.5 rounded-full tracking-widest uppercase shadow-md transition-colors duration-500">
+              PILLAR 1
+            </span>
+          </div>
+
+          <div id="feature-body" class="relative z-10 fade-in">
+            <h2 id="feature-headline" class="font-serif text-3xl md:text-4xl text-brand-redAccent mb-4 leading-tight transition-colors duration-500">
+              Comprehensive Nutritional Foundation
+            </h2>
+            <div class="flex items-center gap-4 mb-8">
+              <span class="h-[1px] w-12 bg-gray-400"></span>
+              <p id="feature-subhead" class="text-xs font-bold tracking-[0.15em] text-gray-500 uppercase">
+                COMPLETE VITAMIN & MINERAL PROFILE
+              </p>
+            </div>
+
+            <div id="list-items-wrapper">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="footer-widget-area">
+    </div>
+
+  </div>
+
+    </section>
+
+    <section class="bg-[#f5eaea] flex px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto w-full">
+            
+            <div class="flex flex-col md:flex-row items-center gap-10 lg:gap-20">
+                
+                <div class="w-full md:w-1/2 lg:w-[40%] flex justify-center md:justify-end overflow-hidden relative ">
+                    <div class="relative w-full aspect-[4/3] md:aspect-auto md:h-[550px]">
+                        <img src="/images/beyond.webp" alt="I.M.8 Daily Ultimate Essentials Product Set" 
+                            class="w-full h-full object-cover object-center"
+                            style="">
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2 sm:pl-20 sm:pt-20">
+                    <div class="max-w-lg">
+                        <h2 class="text-3xl lg:text-4xl font-bold text-[#7D1921] uppercase mb-8 tracking-wide">
+                            Beyond Cost Savings
+                        </h2>
+
+                        <ul class="space-y-5">
+                            
+                            <li class="flex items-start gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-[#7D1921] flex-shrink-0 mt-0.5">
+                                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                                </svg>
+                                <p class="text-[#7D1921] font-bold text-base lg:text-md leading-tight">
+                                    Simplified Routine - <span class="text-gray-800 font-normal">One daily drink instead of multiple pills </span>
+                                </p>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-[#7D1921] flex-shrink-0 mt-0.5">
+                                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                                </svg>
+                                <p class="text-[#7D1921] font-bold text-base lg:text-md leading-tight">
+                                    Improved Compliance - <span class="text-gray-800 font-normal">Easier to maintain consistent daily use</span>
+                                </p>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-[#7D1921] flex-shrink-0 mt-0.5">
+                                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                                </svg>
+                                <p class="text-[#7D1921] font-bold text-base lg:text-md leading-tight">
+                                    Optimized Ratios - <span class="text-gray-800 font-normal">Scientifically formulated to work synergistically</span>
+                                </p>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-[#7D1921] flex-shrink-0 mt-0.5">
+                                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                                </svg>
+                                <p class="text-[#7D1921] font-bold text-base lg:text-md leading-tight">
+                                    Reduced Pill Burden - <span class="text-gray-800 font-normal">Easier on your digestive system</span>
+                                </p>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-[#7D1921] flex-shrink-0 mt-0.5">
+                                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                                </svg>
+                                <p class="text-[#7D1921] font-bold text-base lg:text-md leading-tight">
+                                    Less Packaging Waste - <span class="text-gray-800 font-normal">More environmentally friendly</span>
+                                </p>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-[#7D1921] flex-shrink-0 mt-0.5">
+                                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                                </svg>
+                                <p class="text-[#7D1921] font-bold text-base lg:text-md leading-tight">
+                                    Guaranteed Quality - <span class="text-gray-800 font-normal">Every batch third-party tested</span>
+                                </p>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-[#7D1921] flex-shrink-0 mt-0.5">
+                                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                                </svg>
+                                <p class="text-[#7D1921] font-bold text-base lg:text-md leading-tight">
+                                    Clinically Proven - <span class="text-gray-800 font-normal">More energy, a healthier gut, better sleep, perform sharper</span>
+                                </p>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative bg-[#f5eaea] py-16 overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-1/3 bg-[#F2E6D9]"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto  px-4 sm:px-6 lg:px-8">
+            <div class="bg-[#F9F1F0] rounded-[2rem] p-8 md:p-12 lg:p-16 border border-gray-800 relative">
+                
+                <span class="absolute top-4 left-4 md:top-8 md:left-8 text-6xl md:text-7xl lg:text-8xl text-[#7D1921] font-serif leading-none opacity-80">“</span>
+
+                <p class="text-lg md:text-xl text-[#7D1921] font-medium leading-relaxed text-center mb-10 px-6 md:px-12 relative z-10">
+                    My doctor recommended IM8 and I used to take <span class="font-bold">20+ different supplements daily</span>, spending over <span class="font-bold">$300 monthly</span>. Switching to IM8 has saved me thousands while actually improving my results. My energy is better, my digestion has improved, and my annual bloodwork shows better numbers across the board.
+                </p>
+
+                <span class="absolute bottom-20 right-4 md:bottom-24 md:right-8 lg:bottom-28 text-6xl md:text-7xl lg:text-8xl text-[#7D1921] font-serif leading-none opacity-80">”</span>
+
+                <div class="text-center relative z-10">
+                    <p class="font-bold text-[#7D1921] text-base md:text-lg">
+                        — Tim B., Verified Customer
+                    </p>
+                    <p class="italic text-[#7D1921] text-sm md:text-base font-light">
+                        (Former supplement enthusiast)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#F2E6D9] min-h-screen py-12 px-2 md:px-4 flex justify-center">
+      <div class="max-w-[900px] w-full">
+      
+      <div class="text-center mb-16 px-4">
+        <h1 class="text-3xl md:text-5xl font-serif text-[#5B0D13] mb-6 tracking-wide leading-tight">
+          How IM8 Measures Up: A<br class="hidden md:block" />Competitive Comparison
+        </h1>
+        <p class="text-[#7D1921] text-sm md:text-base leading-relaxed max-w-3xl mx-auto font-medium">
+          See why IM8 Daily Ultimate Essentials outperforms leading competitors
+          - we believe in transparency and want you to make informed decisions
+          about your health. Here's how IM8 compares to leading greens powder.
+          The decision is yours:
+        </p>
+      </div>
+
+      <div class="relative mt-16 rounded-2xl shadow-2xl overflow-visible">
+        
+        <div class="grid grid-cols-2 w-full absolute -top-16 md:-top-20 left-0 pointer-events-none z-20">
+          <div class="flex justify-center sm:justify-end  mr-5  items-end relative">
+            <img
+              src="/images/im8-1.avif"
+              alt="IM8 Box"
+              class="w-16 shadow-lg object-contain translate-y-4 md:translate-y-6"
+            />
+          </div>
+          <div class="flex justify-center sm:justify-end items-end pr-4 md:pr-8 relative">
+            <img
+              src="/images/im8-2.webp"
+              alt="Green Tub"
+              class="w-14 shadow-lg object-contain translate-y-4 md:translate-y-6"
+            />
+          </div>
+        </div>
+
+        <div class="bg-[#5B0D13] rounded-t-2xl grid grid-cols-2 pt-12 sm:pt-5 pb-5 px-0 relative z-10 border-b border-[#5B0D13] overflow-hidden">
+          <div class="text-white font-bold text-sm md:text-lg text-center md:text-left flex items-end h-full pl-4 md:pl-8 pb-1">
+            Daily Ultimate Essentials
+          </div>
+          <div class="text-white font-bold text-sm md:text-lg text-center md:text-left flex items-end h-full pl-4 md:pl-8 pb-1">
+            Leading Greens Powder
+          </div>
+        </div>
+
+        <div class="border-x border-b border-[#5B0D13]/10 bg-white">
+            
+          <div class="grid grid-cols-2 border-b border-[#5B0D13]/20">
+            <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">Superfoods, Greens, Fruits, Herbs</span>
+            </div>
+            <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#1F4037] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#1F4037] text-xs md:text-[15px]">Superfoods, Greens, Fruits, Herbs</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 border-b border-[#5B0D13]/20">
+            <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">Clinical Dosed B Vitamins</span>
+            </div>
+            <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#1F4037] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#1F4037] text-xs md:text-[15px]">Clinical Dosed B Vitamins</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 border-b border-[#5B0D13]/20">
+            <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">30mcg Clinical Dosed Vitamin D3</span>
+            </div>
+            <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#9CA3AF] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M15 9L9 15M9 9l6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#1F4037] text-xs md:text-[15px] opacity-60">No Vitamin D3</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 border-b border-[#5B0D13]/20">
+            <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">40mcg Clinical Dosed Vitamin K2</span>
+            </div>
+            <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#9CA3AF] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M15 9L9 15M9 9l6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#1F4037] text-xs md:text-[15px] opacity-60">Vitamin K2 dosage not disclosed</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 border-b border-[#5B0D13]/20">
+            <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">100mg Clinical Dosed CoQ10</span>
+            </div>
+            <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+              <svg class="w-6 h-6 flex-shrink-0 text-[#9CA3AF] fill-current" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M15 9L9 15M9 9l6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+              <span class="font-bold text-[#1F4037] text-xs md:text-[15px] opacity-60">CoQ10 dosage not disclosed</span>
+            </div>
+          </div>
+
+          <div id="more-rows" class="expand-content">
+            
+            <div class="grid grid-cols-2 border-b border-[#5B0D13]/20">
+              <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">1000mg Clinical Dosed MSM</span>
+              </div>
+              <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#9CA3AF] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M15 9L9 15M9 9l6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <span class="font-bold text-[#1F4037] text-xs md:text-[15px] opacity-60">No MSM</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 border-b border-[#5B0D13]/20">
+              <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <div class="flex flex-col">
+                  <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">3g Prebiotic Fiber</span>
+                  <span class="text-[10px] text-[#7D1921] font-normal">(50% more)</span>
+                </div>
+              </div>
+              <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#9CA3AF] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M15 9L9 15M9 9l6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <span class="font-bold text-[#1F4037] text-xs md:text-[15px] opacity-60">2g Prebiotic fiber</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 border-b border-[#5B0D13]/20">
+              <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <div class="flex flex-col">
+                  <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">900mg Clinical Dosed Vitamin C</span>
+                  <span class="text-[10px] text-[#7D1921] font-normal">(114% more)</span>
+                </div>
+              </div>
+              <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#9CA3AF] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M15 9L9 15M9 9l6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <span class="font-bold text-[#1F4037] text-xs md:text-[15px] opacity-60">420mg Vitamin C</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 border-b border-[#5B0D13]/20">
+              <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <div class="flex flex-col">
+                  <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">4.2mg Clinical Dosed Riboflavin</span>
+                  <span class="text-[10px] text-[#7D1921] font-normal">(110% more)</span>
+                </div>
+              </div>
+              <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#9CA3AF] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M15 9L9 15M9 9l6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <span class="font-bold text-[#1F4037] text-xs md:text-[15px] opacity-60">2mg Riboflavin</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2">
+              <div class="bg-[#FFF5F5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#7D1921] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M17.25 7.75L9.75 15.25L6.75 12.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <div class="flex flex-col">
+                  <span class="font-bold text-[#7D1921] text-xs md:text-[15px]">65mg Magnesium</span>
+                  <span class="text-[10px] text-[#7D1921] font-normal">(150% more)</span>
+                </div>
+              </div>
+              <div class="bg-[#E3E8E5] flex items-center gap-3 py-4 pl-4 md:pl-8 pr-2">
+                <svg class="w-6 h-6 flex-shrink-0 text-[#9CA3AF] fill-current" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M15 9L9 15M9 9l6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+                <span class="font-bold text-[#1F4037] text-xs md:text-[15px] opacity-60">26mg Magnesium</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#F2E8E3] rounded-b-2xl py-4 flex justify-center border-t border-[#5B0D13]/20">
+          <button id="seeMoreBtn" class="font-semibold text-[#7D1921] text-sm hover:underline focus:outline-none flex items-center gap-1 transition-all">
+            See More
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    </section>
+
+    <section class="py-16 lg:py-24 overflow-hidden bg-[#f2e5e4]">
+        <div class="max-w-5xl mx-auto text-center px-4 mb-12 lg:mb-16">
+            <h2 class="text-2xl lg:text-4xl font-bold text-[#7D1921] uppercase mb-4 leading-tight">
+                TRUSTED BY ATHLETES, PHYSICIANS, DIETITIANS, BIOHACKERS AND MORE
+            </h2>
+            <p class="text-[#7D1921] text-base lg:text-xl font-medium">
+                Hear from the athletes and experts who rely on IM8 daily
+            </p>
+        </div>
+
+        <div class="marquee-container w-full relative">
+            <div class="animate-marquee flex">
+                
+                <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-1.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="absolute bottom-2 left-2 bg-[#7D1921] text-white text-xs px-2 py-1 rounded">
+                            It's a clinically
+                        </div>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">Dr. Robin Barrett</h3>
+                        <p class="text-sm font-medium mb-4">Doctor of Pharmacy & Wellness Coach</p>
+                        <p class="text-sm leading-relaxed">"As a pharmacist and fitness enthusiast, I know the importance of science and practicality. IM8 gives me the daily support I need to balance my health and strength routines seamlessly."</p>
+                    </div>
+                </div>
+
+                <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-2.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute bottom-2 left-2 bg-[#7D1921] text-white text-xs px-2 py-1 rounded">
+                            Here's what I eat in a day.
+                        </div>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">Joseph Abell</h3>
+                        <p class="text-sm font-medium mb-4">Fitness & Wellness Influencer</p>
+                        <p class="text-sm leading-relaxed">"Nutrition should be as exciting as it is nourishing. IM8 redefines nutrition for me. I've tried countless supplements over the years, and IM8 stands out for both quality and results. My energy is more consistent throughout the day."</p>
+                    </div>
+                </div>
+
+                <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-3.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">Mona Sharma</h3>
+                        <p class="text-sm font-medium mb-4">Celebrity Nutritionist</p>
+                        <p class="text-sm leading-relaxed">"As a nutritionist, I'm always skeptical of wellness claims. But IM8 impressed me with its clinical dosages and science-backed approach. It's become my daily morning routine for vibrant, balanced health."</p>
+                    </div>
+                </div>
+
+                <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-4.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">TJ DeFalco</h3>
+                        <p class="text-sm font-medium mb-4">Professional Volleyball Player</p>
+                        <p class="text-sm leading-relaxed">"IM8 fuels my energy and mental clarity, helping me stay sharp and push my limits every day. As an athlete, I'm extremely selective about what I put in my body, and IM8 meets my standards for quality and effectiveness."</p>
+                    </div>
+                </div>
+
+                <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-5.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute bottom-2 right-2 text-orange-500 font-bold text-xl">
+                            and
+                        </div>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">Tim Biohacker</h3>
+                        <p class="text-sm font-medium mb-4">UK's Leading Bio-hacker</p>
+                        <p class="text-sm leading-relaxed">"I'm all about calling out products that fall short of their claims. IM8, though, delivers exactly what it promises—pure, effective ingredients, third-party tested, and backed by clinical trials. It fuels focus, energy, and resilience, with zero compromises"</p>
+                    </div>
+                </div>
+
+
+                 <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-1.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="absolute bottom-2 left-2 bg-[#7D1921] text-white text-xs px-2 py-1 rounded">
+                            It's a clinically
+                        </div>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">Dr. Robin Barrett</h3>
+                        <p class="text-sm font-medium mb-4">Doctor of Pharmacy & Wellness Coach</p>
+                        <p class="text-sm leading-relaxed">"As a pharmacist and fitness enthusiast, I know the importance of science and practicality. IM8 gives me the daily support I need to balance my health and strength routines seamlessly."</p>
+                    </div>
+                </div>
+
+                <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-2.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute bottom-2 left-2 bg-[#7D1921] text-white text-xs px-2 py-1 rounded">
+                            Here's what I eat in a day.
+                        </div>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">Joseph Abell</h3>
+                        <p class="text-sm font-medium mb-4">Fitness & Wellness Influencer</p>
+                        <p class="text-sm leading-relaxed">"Nutrition should be as exciting as it is nourishing. IM8 redefines nutrition for me. I've tried countless supplements over the years, and IM8 stands out for both quality and results. My energy is more consistent throughout the day."</p>
+                    </div>
+                </div>
+
+                <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-3.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">Mona Sharma</h3>
+                        <p class="text-sm font-medium mb-4">Celebrity Nutritionist</p>
+                        <p class="text-sm leading-relaxed">"As a nutritionist, I'm always skeptical of wellness claims. But IM8 impressed me with its clinical dosages and science-backed approach. It's become my daily morning routine for vibrant, balanced health."</p>
+                    </div>
+                </div>
+
+                <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-4.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">TJ DeFalco</h3>
+                        <p class="text-sm font-medium mb-4">Professional Volleyball Player</p>
+                        <p class="text-sm leading-relaxed">"IM8 fuels my energy and mental clarity, helping me stay sharp and push my limits every day. As an athlete, I'm extremely selective about what I put in my body, and IM8 meets my standards for quality and effectiveness."</p>
+                    </div>
+                </div>
+
+                <div class="w-[320px] md:w-[360px] flex-shrink-0 mx-3 bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] bg-gray-200">
+                        <video class="w-full h-full object-cover object-[center_20%]" autoplay muted loop playsinline>
+                            <source src="/vidio/hear-5.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute bottom-2 right-2 text-orange-500 font-bold text-xl">
+                            and
+                        </div>
+                    </div>
+                    <div class="p-6 text-[#7D1921]">
+                        <h3 class="font-bold text-lg">Tim Biohacker</h3>
+                        <p class="text-sm font-medium mb-4">UK's Leading Bio-hacker</p>
+                        <p class="text-sm leading-relaxed">"I'm all about calling out products that fall short of their claims. IM8, though, delivers exactly what it promises—pure, effective ingredients, third-party tested, and backed by clinical trials. It fuels focus, energy, and resilience, with zero compromises"</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gradient-to-b from-[#FFFDFD] to-[#FCECEC]">
+ <section class="py-16 md:py-24 px-4 max-w-[1400px] mx-auto">
+        
+        <div class="text-center mb-16 space-y-4">
+            <h2 class="text-3xl md:text-5xl font-serif text-brand-dark uppercase tracking-wide leading-tight">
+                INGREDIENTS SPOTLIGHT:<br>THE POWER BEHIND IM8
+            </h2>
+            <p class="text-[#5A2E36] text-sm md:text-base max-w-3xl mx-auto font-medium leading-relaxed">
+                Our formula contains 92 carefully selected ingredients, each chosen for specific health benefits.<br class="hidden md:block">
+                Here's a closer look at some of our key components:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+
+            <div class="bg-white rounded-[1.2rem] overflow-hidden shadow-sm flex flex-col h-full border border-white/50">
+                <div class="relative aspect-square w-full bg-gray-100 group">
+                    <video id="video-1" class="w-full h-full object-cover cursor-pointer" onclick="togglePlay('video-1', 'btn-1')" playsinline poster="/images/dr_james.webp">
+                        <source src="" type="video/mp4" class="">
+                    </video>
+                    
+                    <div class="absolute top-0 left-0 w-full p-6 bg-gradient-to-b from-black/40 to-transparent pointer-events-none">
+                        <h3 class="text-[#50000B] font-bold text-lg leading-tight uppercase text-shadow">DR. JAMES DINICOLANTONIO</h3>
+                        <p class="text-[#50000B] text-[11px] font-medium leading-tight mt-1 text-shadow">Cardiovascular Research Scientist and Doctor of Pharmacy</p>
+                    </div>
+
+                    <button id="btn-1" onclick="togglePlay('video-1', 'btn-1')" class="play-btn absolute bottom-5 right-5 bg-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg z-10">
+                        <svg class="w-5 h-5 text-brand-dark ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                </div>
+
+                <div class="p-8 flex flex-col flex-grow">
+                    <h3 class="text-brand-red font-bold text-xl mb-1">CoQ10 (100mg)</h3>
+                    <h4 class="text-brand-dark font-bold text-sm mb-4">Heart Health Support</h4>
+                    
+                    <p class="text-[#4A4A4A] text-[13px] leading-relaxed mb-6">
+                        Coenzyme Q10 is a powerful antioxidant that plays a crucial role in cellular energy production, particularly in the heart. IM8 includes a clinical dose of 100mg to support cardiovascular function and overall energy levels.
+                    </p>
+
+                    <ul class="space-y-3 mt-auto">
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Supports heart muscle function</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Helps maintain healthy blood pressure</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Enhances cellular energy production</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Provides powerful antioxidant protection</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[1.2rem] overflow-hidden shadow-sm flex flex-col h-full border border-white/50">
+                <div class="relative aspect-square w-full bg-gray-100 group">
+                    <video id="video-2" class="w-full h-full object-cover cursor-pointer" onclick="togglePlay('video-2', 'btn-2')" playsinline poster="/images/dawn_still.webp">
+                        <source src="https://videos.pexels.com/video-files/7579934/7579934-hd_1280_720_30fps.mp4" type="video/mp4">
+                    </video>
+                    
+                    <div class="absolute top-0 left-0 w-full p-6 bg-gradient-to-b from-black/40 to-transparent pointer-events-none">
+                        <h3 class="text-[#50000B] font-bold text-lg leading-tight uppercase">DR. DAWN MUSSALLEM</h3>
+                        <p class="text-[#50000B] text-[11px] font-medium leading-tight mt-1">Integrative Oncologist at Mayo Clinic</p>
+                    </div>
+
+                    <button id="btn-2" onclick="togglePlay('video-2', 'btn-2')" class="play-btn absolute bottom-5 right-5 bg-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg z-10">
+                        <svg class="w-5 h-5 text-brand-dark ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                </div>
+
+                <div class="p-8 flex flex-col flex-grow">
+                    <h3 class="text-brand-red font-bold text-xl mb-1">MSM (1,000mg)</h3>
+                    <h4 class="text-brand-dark font-bold text-sm mb-4">Joint and Muscle Support</h4>
+                    
+                    <p class="text-[#4A4A4A] text-[13px] leading-relaxed mb-6">
+                        Methylsulfonylmethane (MSM) is an organic sulfur compound that supports joint health, reduces inflammation, and aids in recovery. IM8 includes a full 1,000mg dose to provide comprehensive support for active lifestyles.
+                    </p>
+
+                    <ul class="space-y-3 mt-auto">
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Supports joint comfort and mobility</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Helps reduce exercise-induced inflammation</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Aids in muscle recovery after physical activity</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Supports collagen production for skin and connective tissue health</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[1.2rem] overflow-hidden shadow-sm flex flex-col h-full border border-white/50">
+                <div class="relative aspect-square w-full bg-gray-100 group">
+                    <video id="video-3" class="w-full h-full object-cover cursor-pointer" onclick="togglePlay('video-3', 'btn-3')" playsinline poster="/images/suzanne.webp ">
+                        <source src="https://videos.pexels.com/video-files/4431327/4431327-hd_1280_720_25fps.mp4" type="video/mp4">
+                    </video>
+                    
+                    <div class="absolute top-0 left-0 w-full p-6 bg-gradient-to-b from-black/40 to-transparent pointer-events-none">
+                        <h3 class="text-[#50000B] font-bold text-lg leading-tight uppercase">PROF. SUZANNE DEVKOTA</h3>
+                        <p class="text-[#50000B] text-[11px] font-medium leading-tight mt-1">Director of Cedars-Sinai Human Microbiome Research Institute</p>
+                    </div>
+
+                    <button id="btn-3" onclick="togglePlay('video-3', 'btn-3')" class="play-btn absolute bottom-5 right-5 bg-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg z-10">
+                        <svg class="w-5 h-5 text-brand-dark ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                </div>
+
+                <div class="p-8 flex flex-col flex-grow">
+                    <h3 class="text-brand-red font-bold text-xl mb-1">Pre-Pro-Postbiotics Complex</h3>
+                    <h4 class="text-brand-dark font-bold text-sm mb-4">Gut Health Optimization</h4>
+                    
+                    <p class="text-[#4A4A4A] text-[13px] leading-relaxed mb-6">
+                        IM8's advanced synbiotic blend combines clinically studied prebiotics, probiotics, and postbiotics to support digestive health, immune function, and nutrient absorption. Our formula features:
+                    </p>
+
+                    <ul class="space-y-3 mt-auto">
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Prebiotics: Nourishing fibers (3g) that fuel probiotics</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Probiotics: 10 Billion CFU of shelf-stable strains</span>
+                        </li>
+                         <li class="flex items-start gap-3">
+                            <div class="bg-brand-check rounded-full p-0.5 flex-shrink-0 mt-0.5"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                            <span class="text-[#4A4A4A] text-[13px] font-medium">Postbiotics: 25 mg of bioactive Lactobacillus casei 327</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    </section>
+
+    <section class="py-16 md:py-24 px-4 max-w-6xl mx-auto">
+        
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-serif text-brand-dark uppercase leading-tight tracking-wide">
+                Simple to Use,<br>Powerful Results
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 mb-20">
+            
+            <div class="flex flex-col items-center text-center group">
+                <div class="w-12 h-12 bg-brand-red hexagon flex items-center justify-center text-white font-bold text-lg mb-6 shadow-md">
+                    1
+                </div>
+                <div class="w-full aspect-square rounded-2xl overflow-hidden mb-6 shadow-sm">
+                    <img src="https://images.pexels.com/photos/4050990/pexels-photo-4050990.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mixing drink" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-brand-dark font-medium text-xl uppercase tracking-widest mb-3">Mix</h3>
+                <p class="text-brand-text text-sm leading-relaxed max-w-[280px]">
+                    Add one scoop of Daily Ultimate Essentials to 8-12 oz of cold water.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center text-center group">
+                <div class="w-12 h-12 bg-brand-red hexagon flex items-center justify-center text-white font-bold text-lg mb-6 shadow-md">
+                    2
+                </div>
+                <div class="w-full aspect-square rounded-2xl overflow-hidden mb-6 shadow-sm">
+                    <img src="https://images.pexels.com/photos/3760918/pexels-photo-3760918.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Woman drinking" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-brand-dark font-medium text-xl uppercase tracking-widest mb-3">Enjoy</h3>
+                <p class="text-brand-text text-sm leading-relaxed max-w-[280px]">
+                    Drink daily, preferably in the morning, to fuel your body and mind.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center text-center group">
+                <div class="w-12 h-12 bg-brand-red hexagon flex items-center justify-center text-white font-bold text-lg mb-6 shadow-md">
+                    3
+                </div>
+                <div class="w-full aspect-square rounded-2xl overflow-hidden mb-6 shadow-sm">
+                    <img src="https://images.pexels.com/photos/3184298/pexels-photo-3184298.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Couple talking" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-brand-dark font-medium text-xl uppercase tracking-widest mb-3">Experience</h3>
+                <p class="text-brand-text text-sm leading-relaxed max-w-[280px]">
+                    Feel the difference as your body receives optimal nutrition day after day.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="max-w-3xl mx-auto mt-12">
+            <div class="relative border border-brand-dark/20 rounded-2xl p-8 md:p-12 text-center bg-[#FAFAFA]">
+                
+                <div class="absolute top-7 left-1/2 transform -translate-x-1/2">
+                    <div class="w-14 h-14 bg-brand-dark hexagon flex items-center justify-center text-white shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <h3 class="text-brand-dark font-serif text-2xl uppercase tracking-wide my-14">
+                    Consistency is Key
+                </h3>
+                <p class="text-brand-text text-sm leading-relaxed max-w-xl mx-auto">
+                    Most users report noticeable improvements in energy and digestion within the first week, with comprehensive benefits developing over 4-8 weeks of daily use.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="bg-[#FDF6F3]">
+        <section class=" mx-auto py-16 md:py-24 ">
+      <div class="text-center mb-12">
+        <h2
+          class="text-3xl md:text-4xl lg:text-5xl font-bold text-brand-red mb-4"
+        >
+          10,000+ 5 Star Reviews
+        </h2>
+        <p
+          class="text-brand-red/80 text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
+        >
+          These are actual IM8 verified customers that have seen successful
+          health outcomes with the consistent use of IM8 Daily Ultimate
+          Essentials.
+        </p>
+      </div>
+
+      <div class="overflow-hidden relative w-full">
+        <div class="flex gap-6 w-max animate-marquee hover:pause">
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "I absolutely love IM8. I see a difference with my gut health and
+              immune system. I have been spreading the word about this great
+              product. Thank you for reaching out!"
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Erika Friesenhahn., Verified Customer
+            </p>
+          </div>
+
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl  border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "I am really feeling full of energy. After about 2 weeks of the
+              IM8, my wife said 'What's got into you, would you slow down and
+              just sit awhile.' Thanks for your work!"
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Charlie West., Verified Customer
+            </p>
+          </div>
+
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "The taste is so delicious and I'm excited to feel the difference.
+              I have tried AG1 but had terrible stomach upset with it and had to
+              discontinue. Fingers crossed this one is better."
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Trina Fautoux., Verified Customer
+            </p>
+          </div>
+
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "I'm on my second month of IM8, along with my significant other
+              and we both feel more energy, more brain clarity and overall
+              improved feeling of well-being. I talk about this product with all
+              my golf friends."
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Jennifer Dunn., Verified Customer
+            </p>
+          </div>
+
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "Since I started this a month ago, I feel great, energetic, and
+              sleeping better. I've taken a lot of vitamins and am able to
+              replace most of them. Thank you!"
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Lisa Tradewell., Verified Customer
+            </p>
+          </div>
+
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "I absolutely love IM8. I see a difference with my gut health and
+              immune system. I have been spreading the word about this great
+              product. Thank you for reaching out!"
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Erika Friesenhahn., Verified Customer
+            </p>
+          </div>
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "I am really feeling full of energy. After about 2 weeks of the
+              IM8, my wife said 'What's got into you, would you slow down and
+              just sit awhile.' Thanks for your work!"
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Charlie West., Verified Customer
+            </p>
+          </div>
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "The taste is so delicious and I'm excited to feel the difference.
+              I have tried AG1 but had terrible stomach upset with it and had to
+              discontinue. Fingers crossed this one is better."
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Trina Fautoux., Verified Customer
+            </p>
+          </div>
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "I'm on my second month of IM8, along with my significant other
+              and we both feel more energy, more brain clarity and overall
+              improved feeling of well-being. I talk about this product with all
+              my golf friends."
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Jennifer Dunn., Verified Customer
+            </p>
+          </div>
+          <div
+            class="w-[300px] md:w-[350px] flex-shrink-0 bg-white p-8 rounded-2xl border border-gray-50 flex flex-col"
+          >
+            <div class="flex text-brand-red mb-4">★★★★★</div>
+            <p class="text-brand-red/90 text-sm leading-relaxed flex-grow mb-6">
+              "Since I started this a month ago, I feel great, energetic, and
+              sleeping better. I've taken a lot of vitamins and am able to
+              replace most of them. Thank you!"
+            </p>
+            <p
+              class="text-brand-red font-bold text-xs uppercase tracking-wider"
+            >
+              — Lisa Tradewell., Verified Customer
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <p class="text-brand-red font-medium text-sm md:text-base">
+          11,825 Reviews | Average Rating: 4.8/5
+        </p>
+      </div>
+    </section>
+    </div>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 min-h-screen">
+        
+        <div class="bg-[#A50010] text-white p-8 md:p-16 lg:p-32 flex flex-col justify-center">
+            <h2 class="text-4xl sm:text-5xl text-[#ff9693] font-serif mb-8">FAQs</h2>
+            
+            <div class="space-y-">
+                
+                <div class="border-b border-white/50">
+                    <button class="faq-btn w-full flex justify-between items-center py-4 text-left focus:outline-none group" onclick="toggleFaq(this)">
+                        <h3 class="text-md font-semibold pr-8">What are the main benefits of IM8 Daily Ultimate Essentials?</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon w-6 h-6 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="pb-6 text-white/80 leading-relaxed">
+                            IM8 Daily Ultimate Essentials is designed to support energy, immunity, gut health, and overall vitality. It combines 92 clinical-grade ingredients to fill nutrient gaps and promote optimal performance daily.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="border-b border-white/50">
+                    <button class="faq-btn w-full flex justify-between items-center py-4 text-left focus:outline-none group" onclick="toggleFaq(this)">
+                        <h3 class="text-md font-semibold pr-8">How soon will I notice results?</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon w-6 h-6 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="pb-6 text-white/80 leading-relaxed">
+                            Many users report feeling increased energy and better digestion within the first week. However, comprehensive benefits, such as improved immunity and cellular health, build up over 4-8 weeks of consistent use.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="border-b border-white/50">
+                    <button class="faq-btn w-full flex justify-between items-center py-4 text-left focus:outline-none group" onclick="toggleFaq(this)">
+                        <h3 class="text-md font-semibold pr-8">What does Daily Ultimate Essentials taste like?</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon w-6 h-6 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="pb-6 text-white/80 leading-relaxed">
+                            It has a refreshing, natural berry flavor derived from real açai and mixed berries. It is not overly sweet and mixes smoothly with water for a pleasant daily drink.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="border-b border-white/50">
+                    <button class="faq-btn w-full flex justify-between items-center py-4 text-left focus:outline-none group" onclick="toggleFaq(this)">
+                        <h3 class="text-md font-semibold pr-8">Is it suitable for dietary restrictions?</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon w-6 h-6 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="pb-6 text-white/80 leading-relaxed">
+                            Yes, IM8 is vegan, gluten-free, dairy-free, and non-GMO. It is formulated to fit into a wide variety of lifestyles and dietary needs.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="border-b border-white/50">
+                    <button class="faq-btn w-full flex justify-between items-center py-4 text-left focus:outline-none group" onclick="toggleFaq(this)">
+                        <h3 class="text-md font-semibold pr-8">How does the subscription work?</h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="faq-icon w-6 h-6 flex-shrink-0">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="pb-6 text-white/80 leading-relaxed">
+                            Our subscription delivers a fresh supply to your door every month so you never run out. You can pause, skip, or cancel your subscription at any time directly from your account.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="relative h-64 md:h-auto">
+            <img src="/images/faq.webp" alt="IM8 Product" class="absolute inset-0 w-full h-full object-cover">
+        </div>
+        
+    </section>
+
+     <footer class="bg-brand-footerBg text-white py-16 px-6 md:px-12 lg:px-20">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between gap-12 lg:gap-20">
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10 flex-grow text-sm text-[#ff9693]">
+                    
+                    <div>
+                        <h4 class="font-bold uppercase mb-4 tracking-wider">SHOP</h4>
+                        <ul class="space-y-3 text-[#ff9693]">
+                            <li><a href="#" class="hover:text-white transition-colors">Premium Core Nutrition</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">The Beckham Stack</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Merchandise</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Shop All</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold uppercase mb-4 tracking-wider">COMPANY</h4>
+                        <ul class="space-y-3 text-[#ff9693]">
+                            <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Science</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Impact</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold uppercase mb-4 tracking-wider">LEARN</h4>
+                        <ul class="space-y-3 text-[#ff9693]">
+                            <li><a href="#" class="hover:text-white transition-colors">Reviews</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Ingredients</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Quality and Standards</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">IM8 Inner Circle</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">IM8 vs AG1 Next Gen</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">IM8 vs Live it Up Super Greens</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">IM8 vs Bloom Greens & Superfoods</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">IM8 vs Huel Daily Greens</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold uppercase mb-4 tracking-wider">SUPPORT</h4>
+                        <ul class="space-y-3 text-[#ff9693]">
+                            <li><a href="#" class="hover:text-white transition-colors">FAQs</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Track My Order</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Returns / Exchanges</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold uppercase mb-4 tracking-wider">IM8 COMMUNITY</h4>
+                        <ul class="space-y-3 text-[#ff9693]">
+                            <li><a href="#" class="hover:text-white transition-colors">Instagram</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Facebook</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">TikTok</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">YouTube</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Pinterest</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="w-full lg:w-[380px] flex-shrink-0">
+                    <h4 class="font-bold uppercase mb-4 tracking-wider leading-tight text-[#ff9693]">JOIN THE COMMUNITY FOR EXCLUSIVE WELLNESS INSIGHTS</h4>
+                    <form class="flex flex-col gap-4">
+                        <input type="email" placeholder="EMAIL ADDRESS" class="w-full rounded-full px-6 py-3.5 text-black placeholder-gray-500 bg-white outline-none focus:ring-2 focus:ring-red-800">
+                        <button type="submit" class="w-full rounded-full bg-brand-buttonBg hover:bg-brand-buttonHover text-white font-bold py-3.5 uppercase tracking-wider transition-colors">
+                            JOIN NOW
+                        </button>
+                    </form>
+                    <p class="text-xs text-[#ff9693] mt-4 leading-relaxed">
+                        *By joining, you'll receive our wellness insights and can unsubscribe anytime.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <div >
+    <section class="bg-brand-footerBg text-brand-pink py-16 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+            
+            <h1 class="flex items-center justify-center font-serif font-bold leading-none mb-10 select-none">
+                <span class="text-[5rem] sm:text-[7rem] md:text-[9rem] lg:text-[16rem]">I</span>
+                
+                <span class="hexagon-dot mx-2 sm:mx-3 md:mx-4 lg:mx-28 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-9  relative top-1 sm:top-2"></span>
+
+                <span class="text-[5rem] sm:text-[7rem] md:text-[9rem] lg:text-[16rem]">M</span>
+                
+                <span class="hexagon-dot mx-2 sm:mx-3 md:mx-4 lg:mx-28 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-9  relative top-1 sm:top-2"></span>
+
+                
+                <div class="relative">
+                    <span class="text-[5rem] sm:text-[7rem] md:text-[9rem] lg:text-[16rem]">8</span>
+                    <sup class="absolute font-sans font-normal text-lg sm:text-xl md:text-3xl lg:text-4xl -top-2 sm:-top-4 md:-top-6 lg:-top-8 -right-4 sm:-right-6 md:-right-8 lg:-right-10">®</sup>
+                </div>
+            </h1>
+
+            <div class="font-sans text-[10px] md:text-xs mb-10 space-x-1 md:space-x-2 opacity-90 tracking-wider">
+                <span>© 2024 IM8®</span>
+                <span>•</span>
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <span>•</span>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+
+            <div class="border border-current p-5 md:p-6 max-w-[800px] mb-6">
+                <p class="font-sans text-[10px] md:text-[11px] leading-relaxed font-medium tracking-wide uppercase">
+                    *These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease.
+                </p>
+            </div>
+
+            <p class="font-sans text-[10px] md:text-[11px] opacity-90 tracking-wider">
+                **Free Welcome Kit available for new subscribers only.
+            </p>
+
+        </div>
+    </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
